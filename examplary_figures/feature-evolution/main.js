@@ -309,7 +309,7 @@ function init() {
     cardWidth,
     cardHeight,
     "imgs/magazine-sfns.svg",
-    "Magazine Names"
+    "Concept of Magazine"
   );
 
   const contextFeatureCard = drawFeatureCard(
