@@ -1,6 +1,6 @@
-function coordinates(width, height) {
-  let x = d3.scaleLinear().domain([0, 1]).range([0, width]);
-  let y = d3.scaleLinear().domain([0, 1]).range([0, height]);
+function coordinates(width, height, startX = 0, startY = 0) {
+  let x = d3.scaleLinear().domain([0, 1]).range([startX, width]);
+  let y = d3.scaleLinear().domain([0, 1]).range([startY, height]);
   return { x, y };
 }
 

@@ -272,6 +272,148 @@ function line(container, start, end, options = {}) {
 }
 
 /**
+ * Draws a smooth single-arch curved line between two points.
+ *
+ * Arguments mirror `line(container, start, end, options)` but the curve's
+ * middle control point is computed automatically by offsetting the midpoint
+ * perpendicular to the straight line from start to end.
+ *
+ * Options specific to curvature:
+ * - curveSide | bendSide: 'left' | 'right' (default: 'left') relative to the
+ *   direction from start -> end
+ * - curveDistance | bendDistance | offset: number (default: 40) distance in px
+ *   from the straight line to the curve apex (perpendicular offset)
+ *
+ * Styling and arrows behave like in `line()`.
+ *
+ * @param {d3.Selection} container
+ * @param {{x:number,y:number}} start
+ * @param {{x:number,y:number}} end
+ * @param {Object} options
+ * @returns {d3.Selection} path
+ */
+function curvedLine(container, start, end, options = {}) {
+  if (typeof d3 === 'undefined') {
+    throw new Error('d3 must be loaded before using curvedLine()');
+  }
+
+  const opts = Object.assign({
+    stroke: '#000',
+    strokeWidth: 2,
+    opacity: 1,
+    dasharray: null,
+    dashoffset: 0,
+    fill: 'none',
+    arrowStart: false,
+    arrowEnd: false,
+    arrowSize: 6,
+    class: '',
+    // curvature controls (aliases supported)
+    curveSide: 'left',
+    bendSide: undefined,
+    curveDistance: 40,
+    bendDistance: undefined,
+    offset: undefined
+  }, options || {});
+
+  const x1 = start.x, y1 = start.y;
+  const x2 = end.x, y2 = end.y;
+
+  // Decide side and distance using aliases
+  const side = (opts.bendSide || opts.curveSide || 'left');
+  const distance = Number(
+    (opts.offset != null ? opts.offset : (opts.bendDistance != null ? opts.bendDistance : opts.curveDistance))
+  );
+  const bend = isFinite(distance) ? Math.max(0, distance) : 40;
+
+  // Ensure defs for markers exists on the root SVG
+  const rootSvg = container.node().ownerSVGElement || container;
+  const defs = ensureDefs(d3.select(rootSvg));
+
+  // Prepare marker ids unique to color/size/width
+  const strokeColor = opts.stroke;
+  const strokeWidth = +opts.strokeWidth;
+  const arrowColor = opts.arrowColor || strokeColor;
+  const arrowSize = +opts.arrowSize;
+  const markerStartId = `arrow-start-${sanitizeId(arrowColor)}-${arrowSize}-${strokeWidth}`;
+  const markerEndId = `arrow-end-${sanitizeId(arrowColor)}-${arrowSize}-${strokeWidth}`;
+
+  if (opts.arrowStart) ensureArrowMarker(defs, markerStartId, arrowColor, arrowSize, strokeWidth, true);
+  if (opts.arrowEnd) ensureArrowMarker(defs, markerEndId, arrowColor, arrowSize, strokeWidth, false);
+
+  // Geometry
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+
+  // Perpendicular unit vectors (screen coords: y increases downward)
+  const leftNx = -uy, leftNy = ux;
+  const rightNx = uy, rightNy = -ux;
+  // Flip side mapping as requested: 'left' now produces the former 'right' bend and vice versa
+  const nx = side === 'right' ? leftNx : rightNx;
+  const ny = side === 'right' ? leftNy : rightNy;
+
+  // Quadratic control point at offset midpoint
+  const midx = (x1 + x2) / 2;
+  const midy = (y1 + y2) / 2;
+  const qcx = midx + nx * bend;
+  const qcy = midy + ny * bend;
+
+  // Shorten endpoints if arrows are present, along curve tangents
+  let sx = x1, sy = y1, ex = x2, ey = y2;
+  if (opts.arrowStart) {
+    const t0x = qcx - x1;
+    const t0y = qcy - y1;
+    const t0len = Math.hypot(t0x, t0y) || 1;
+    const shorten = Math.min(arrowSize, t0len - 1e-6);
+    sx = x1 + (t0x / t0len) * shorten;
+    sy = y1 + (t0y / t0len) * shorten;
+  }
+  if (opts.arrowEnd) {
+    const t1x = x2 - qcx;
+    const t1y = y2 - qcy;
+    const t1len = Math.hypot(t1x, t1y) || 1;
+    const shorten = Math.min(arrowSize, t1len - 1e-6);
+    ex = x2 - (t1x / t1len) * shorten;
+    ey = y2 - (t1y / t1len) * shorten;
+  }
+
+  // Use cubic Bezier equivalent of a quadratic (Q -> C conversion)
+  // C1 = S + 2/3 * (Q - S); C2 = E + 2/3 * (Q - E)
+  const c1x = sx + (2 / 3) * (qcx - sx);
+  const c1y = sy + (2 / 3) * (qcy - sy);
+  const c2x = ex + (2 / 3) * (qcx - ex);
+  const c2y = ey + (2 / 3) * (qcy - ey);
+
+  const d = `M ${sx} ${sy} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${ex} ${ey}`;
+
+  const path = container.append('path')
+    .attr('d', d)
+    .attr('fill', opts.fill)
+    .attr('stroke', opts.stroke)
+    .attr('stroke-width', opts.strokeWidth)
+    .attr('opacity', opts.opacity)
+    .attr('class', opts.class);
+
+  if (opts.dasharray != null) {
+    const dashPattern = Array.isArray(opts.dasharray)
+      ? opts.dasharray.join(' ')
+      : String(opts.dasharray);
+    path.attr('stroke-dasharray', dashPattern);
+  }
+  if (opts.dashoffset) {
+    path.attr('stroke-dashoffset', opts.dashoffset);
+  }
+
+  if (opts.arrowStart) path.attr('marker-start', `url(#${markerStartId})`);
+  if (opts.arrowEnd) path.attr('marker-end', `url(#${markerEndId})`);
+
+  return path;
+}
+
+/**
  * Computes control points for rounded corners in bezier curves
  * 
  * This function calculates the entry/exit points and control points (c1, c2)
@@ -374,7 +516,7 @@ function ensureArrowMarker(defs, id, color, size, strokeWidth, isStart) {
 
 // Expose globally
 if (typeof window !== 'undefined') {
-  window.SVGLines = { line };
+  window.SVGLines = { line, curvedLine };
   // Backward-compatible helper
   if (!window.line) window.line = line;
 }

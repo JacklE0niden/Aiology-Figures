@@ -41,13 +41,34 @@ function createFeatureBox(rel, x, y, width, height) {
   return featureGroup;
 }
 
-function createCrosscoder() {
-  const { x, y } = coordinates(0.6 * WIDTH, HEIGHT);
+function createTransformers() {
+  const { x, y } = coordinates(0.4 * WIDTH, HEIGHT);
+
+  wholeScreen.append('text')
+    .attr('x', x(0.05))
+    .attr('y', y(0.03))
+    .attr('text-anchor', 'start')
+    .attr('font-size', '20px')
+    .attr('dominant-baseline', 'middle')
+    .attr('fill', globalColors.textTitle)
+    .attr('font-weight', 'bold')
+    .text('Collecting Activations');
+  
+  var wrap = d3.textwrap().bounds({height: y(0.1), width: x(0.9)})
+  wholeScreen.append('text')
+    .attr('x', x(0.05))
+    .attr('y', y(0.09))
+    .attr('text-anchor', 'start')
+    .attr('font-size', '18px')
+    .attr('dominant-baseline', 'middle')
+    .attr('fill', globalColors.textGrey)
+    .text('The Crosscoder is trained to simultaneously decompose the activations - at a given position and a given input - of multiple pre-training snapshots.')
+    .call(wrap);
 
   line(
     wholeScreen,
-    { x: x(0.05), y: y(0.94) },
-    { x: x(0.95), y: y(0.94) },
+    { x: x(0.05), y: y(0.23) },
+    { x: x(0.95), y: y(0.23) },
     {
       stroke: globalColors.darkGrey,
       strokeWidth: 2,
@@ -58,19 +79,20 @@ function createCrosscoder() {
   )
   wholeScreen.append('text')
     .attr('x', x(0.93))
-    .attr('y', y(0.95))
+    .attr('y', y(0.25))
     .attr('text-anchor', 'end')
     .attr('font-size', '18px')
     .attr('dominant-baseline', 'hanging')
     .attr('fill', globalColors.darkGrey)
     .attr('font-weight', '20px')
-    .text('Training Snapshots');
+    .text('Training Progress');
   
-  wholeScreen.append('rect')
-    .attr('x', x(0.15))
-    .attr('y', y(0.8))
-    .attr('width', x(0.85) - x(0.15))
-    .attr('height', y(0.1))
+  // Input box
+  const inputBox = wholeScreen.append('rect')
+    .attr('x', x(0.1))
+    .attr('y', y(0.86))
+    .attr('width', x(0.8))
+    .attr('height', y(0.08))
     .attr('fill', 'none')
     .attr('stroke', globalColors.darkGrey)
     .attr('stroke-width', 2)
@@ -78,7 +100,7 @@ function createCrosscoder() {
 
   wholeScreen.append('text')
     .attr('x', x(0.5))
-    .attr('y', y(0.85))
+    .attr('y', y(0.9))
     .attr('text-anchor', 'middle')
     .attr('font-size', '20px')
     .attr('dominant-baseline', 'middle')
@@ -86,44 +108,437 @@ function createCrosscoder() {
     .attr('font-weight', 'bold')
     .text('Input: The fox jumps over the lazy dog');
   
-  const blockWidth = x(0.2);
-  const blockStart = x(0.1);
-  const blockHeight = y(0.62);
-  const blockEnd = x(0.9);
+  const blockWidth = x(0.3);
+  const blockStart = x(0.05);
+  const blockHeight = y(0.42);
+  const blockEnd = x(1) - blockStart;
   const numBlocks = 6
   const blockGap = (blockEnd - blockStart - blockWidth) / (numBlocks - 1);
   const blockX = Array.from({ length: numBlocks }, (_, i) =>
     blockStart + blockGap * (numBlocks - i - 1)
   );
-  const blockY = y(0.1)
+  const blockY = y(0.32)
   const colorScale = getColorScale(
-    startHex=globalColors.lightGrey,
-    endHex=globalColors.lightBlue,
+    startHex=globalColors.lightBlue,
+    endHex=globalColors.lightGrey,
+    numTicks=numBlocks
+  )
+  const colorScale1 = getColorScale(
+    startHex=globalColors.lightOrange,
+    endHex=globalColors.lightGrey,
     numTicks=numBlocks
   )
   for (let i = 0; i < numBlocks; i++) {
+    let by = blockY + i * 5
+    // Transformer block
     wholeScreen.append('rect')
+      .attr('class', `snapshot-${i}`)
       .attr('x', blockX[i])
-      .attr('y', blockY)
+      .attr('y', by)
       .attr('width', blockWidth)
       .attr('height', blockHeight)
-      .attr('fill', colorScale[numBlocks - i - 1])
+      .attr('fill', colorScale[i])
       .attr('stroke', globalColors.darkGrey)
-      .attr('stroke-width', 2)
+      .attr('stroke-width', 1.2)
       .attr('rx', 5);
+    
+    // snapshot-${idx} annnotation
     wholeScreen.append('text')
-      .attr('x', blockX[i] + blockWidth / 2)
-      .attr('y', blockY + blockHeight / 2)
-      .attr('text-anchor', 'middle')
+      .attr('x', blockX[i] + blockWidth - 9)
+      .attr('y', by + blockHeight - 9)
+      .attr('text-anchor', 'end')
       .attr('font-size', '18px')
+      .attr('font-weight', 'bold')
+      .attr('dominant-baseline', 'auto')
+      .attr('fill', globalColors.darkGrey)
+      .attr('opacity', 0.8)
+      .text(`Snapshot ${numBlocks - i - 1}`);
+
+    const middleLine = blockX[i] + blockWidth / 2
+    var transformerBlockWidth = 0.8 * blockWidth
+    var transformerBlockHeight = 0.2 * blockHeight
+    var transformerBlockY = by + blockHeight * 0.7
+
+    const transformerBlock = wholeScreen.append('rect')
+      .attr('x', middleLine - transformerBlockWidth / 2)
+      .attr('y', transformerBlockY - transformerBlockHeight / 2)
+      .attr('width', transformerBlockWidth)
+      .attr('height', transformerBlockHeight)
+      .attr('fill', 'none')
+      .attr('stroke', globalColors.darkGrey)
+      .attr('stroke-width', 1.2)
+      .attr('rx', 5);
+    
+    const blockCenter = getCenter(transformerBlock);
+    wholeScreen.append('text')
+      .attr('x', blockCenter.x)
+      .attr('y', blockCenter.y)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', '14px')
       .attr('font-weight', 'bold')
       .attr('dominant-baseline', 'middle')
       .attr('fill', globalColors.darkGrey)
-      .text(`Snapshot ${numBlocks - i - 1}`);
+      .attr('opacity', 0.8)
+      .text(`Layer i`);
+    
+    const neuronBlockWidth = 0.6 * blockWidth
+    const neuronBlockHeight = 0.15 * blockHeight
+    const neuronBlockY = by + blockHeight * 0.45
+
+    const neuronBlock = wholeScreen.append('rect')
+      .attr('class', `neuron-block-${i}`)
+      .attr('x', blockCenter.x - neuronBlockWidth / 2)
+      .attr('y', neuronBlockY - neuronBlockHeight / 2)
+      .attr('width', neuronBlockWidth)
+      .attr('height', neuronBlockHeight)
+      .attr('fill', colorScale1[i])
+      .attr('stroke', globalColors.darkGrey)
+      .attr('stroke-width', 2)
+      .attr('rx', 5);
+    
+    const neuronSize = x(0.03);
+    const neuronBlockCenter = getCenter(neuronBlock);
+
+    for (let j = 0; j < 4; j++) {
+      const neuronCenter = add(
+        neuronBlockCenter,
+        { x: (j - 1.5) * 0.23 * neuronBlockWidth }
+      )
+      wholeScreen.append('rect')
+        .attr('x', neuronCenter.x - neuronSize / 2)
+        .attr('y', neuronBlockY - neuronSize / 2)
+        .attr('width', neuronSize)
+        .attr('height', neuronSize)
+        .attr('fill', colorScale1[i])
+        .attr('stroke', globalColors.darkGrey)
+        .attr('stroke-width', 2)
+        .attr('rx', 3);
+    }
+    
+    transformerBlockWidth = 0.8 * blockWidth
+    transformerBlockHeight = 0.2 * blockHeight
+    transformerBlockY = by + blockHeight * 0.2
+
+    const transformerBlock1 = wholeScreen.append('rect')
+    .attr('x', middleLine - transformerBlockWidth / 2)
+    .attr('y', transformerBlockY - transformerBlockHeight / 2)
+    .attr('width', transformerBlockWidth)
+    .attr('height', transformerBlockHeight)
+    .attr('fill', 'none')
+    .attr('stroke', globalColors.darkGrey)
+    .attr('stroke-width', 1.4)
+    .attr('rx', 5);
+  
+  const blockCenter1 = getCenter(transformerBlock1);
+  wholeScreen.append('text')
+    .attr('x', blockCenter1.x)
+    .attr('y', blockCenter1.y)
+    .attr('text-anchor', 'middle')
+    .attr('font-size', '14px')
+    .attr('font-weight', 'bold')
+    .attr('dominant-baseline', 'middle')
+    .attr('fill', globalColors.darkGrey)
+    .attr('opacity', 0.8)
+    .text(`Layer i+1`);
+    
+  let dest = getBottom(wholeScreen.select(`.snapshot-${i}`).nodes()[0]);
+  if (i < numBlocks - 1) {
+    dest = add(dest, { x: blockWidth / 4 });
   }
+  const src = getTop(inputBox);
+  line(
+    wholeScreen,
+    src,
+    dest,
+    {
+      stroke: globalColors.darkGrey,
+      strokeWidth: 2,
+      class: 'snapshot-connection',
+      middlePoints: [
+        { x: src.x, y: src.y - 13 },
+        { x: dest.x, y: src.y - 13 },
+      ],
+      curveBeta: 10,
+      arrowEnd: true,
+      arrowSize: 10,
+    }
+  )
+
+  line(
+    wholeScreen,
+    getBottom(transformerBlock),
+    add(
+      getBottom(transformerBlock),
+      { y: y(0.04) }
+    ),
+    {
+      stroke: globalColors.darkGrey,
+      strokeWidth: 1.5,
+      dasharray: '6,4',
+    }
+  )
+
+  line(
+    wholeScreen,
+    getTop(transformerBlock1),
+    add(
+      getTop(transformerBlock1),
+      { y: -y(0.03) }
+    ),
+    {
+      stroke: globalColors.darkGrey,
+      strokeWidth: 1.5,
+      dasharray: '6,4',
+    }
+  )
+
+  line(
+    wholeScreen,
+    getTop(transformerBlock),
+    getBottom(neuronBlock),
+    {
+      stroke: globalColors.darkGrey,
+      strokeWidth: 1.5,
+    }
+  )
+
+  line(
+    wholeScreen,
+    getTop(neuronBlock),
+    getBottom(transformerBlock1),
+    {
+      stroke: globalColors.darkGrey,
+      strokeWidth: 1.5,
+    }
+  )
+
+  }
+}
+function drawFeatureCard(
+  plotArea,
+  x,
+  y,
+  width,
+  height,
+  imgPath,
+  description,
+  rightLabel
+) {
+  const PADDING = 12;
+  const RADIUS = 10;
+
+  const group = plotArea
+    .append("g")
+    .attr("class", "feature-card")
+    .attr("id", `feature-card-${description}`)
+    .attr("transform", `translate(${x}, ${y})`);
+
+  // Card background
+  group
+    .append("rect")
+    .attr("width", width)
+    .attr("height", height)
+    .attr("rx", RADIUS)
+    .attr("ry", RADIUS)
+    .attr("fill", globalColors.white)
+    .attr("stroke", globalColors.grey)
+    .attr("stroke-width", 1);
+
+  // Top banner area with blue fill
+  const headerHeight = 0.22 * height;
+  const headerPath = [
+    `M 0 ${RADIUS}`,
+    `Q 0 0 ${RADIUS} 0`,
+    `L ${width - RADIUS} 0`,
+    `Q ${width} 0 ${width} ${RADIUS}`,
+    `L ${width} ${headerHeight}`,
+    `L 0 ${headerHeight}`,
+    "Z",
+  ].join(" ");
+  group.append("path").attr("d", headerPath).attr("fill", globalColors.blue);
+
+  group
+    .append("text")
+    .attr("x", PADDING)
+    .attr("y", PADDING + 2)
+    .attr("fill", globalColors.white)
+    .attr("dominant-baseline", "middle")
+    .attr("font-size", `${0.6 * headerHeight}px`)
+    .attr('font-weight', 'bold')
+    .attr("text-anchor", "start")
+    .text(description || "");
+
+  // Optional right-aligned top label anchored to the rightmost edge
+  if (rightLabel) {
+    group
+      .append("text")
+      .attr("x", width - PADDING + 3)
+      .attr("y", PADDING + 2)
+      .attr("fill", globalColors.white)
+      .attr("dominant-baseline", "middle")
+      .attr("font-size", `${0.6 * headerHeight}px`)
+      .attr("font-weight", "bold")
+      .attr("text-anchor", "end")
+      .text(rightLabel || "");
+  }
+
+  // Image occupies area below header
+  const imageHeight = Math.max(0, height - headerHeight);
+  if (imgPath && imageHeight > 0) {
+    const clipId = `clip-${Math.random().toString(36).slice(2)}`;
+    const rootSel = plotArea.node().ownerSVGElement
+      ? d3.select(plotArea.node().ownerSVGElement)
+      : plotArea;
+    const defsSel = rootSel.select("defs").empty()
+      ? rootSel.append("defs")
+      : rootSel.select("defs");
+    // Clip shape: flat top at headerHeight, rounded bottom corners matching card radius
+    defsSel
+      .append("clipPath")
+      .attr("id", clipId)
+      .append("path")
+      .attr(
+        "d",
+        [
+          `M 0 ${headerHeight}`,
+          `L ${width} ${headerHeight}`,
+          `L ${width} ${height - RADIUS}`,
+          `Q ${width} ${height} ${width - RADIUS} ${height}`,
+          `L ${RADIUS} ${height}`,
+          `Q 0 ${height} 0 ${height - RADIUS}`,
+          "Z",
+        ].join(" ")
+      );
+
+    group
+      .append("image")
+      .attr("href", imgPath)
+      .attr("x", 0)
+      .attr("y", headerHeight)
+      .attr("width", width)
+      .attr("height", imageHeight)
+      .attr("preserveAspectRatio", "xMidYMid slice")
+      .attr("clip-path", `url(#${clipId})`);
+  }
+
+  return group;
+}
+
+function createCrosscoder() {
+  const { x, y } = coordinates(WIDTH, HEIGHT, startX = 0.4 * WIDTH);
+  function X(distance) { return x(distance) - x(0) }
+  const cardWidth = X(0.4);
+  const cardHeight = y(0.24);
+  drawFeatureCard(
+    wholeScreen,
+    x(0.05),
+    y(0.66),
+    cardWidth,
+    cardHeight,
+    "imgs/top-act-placeholder.png",
+    'Single-token Feature'
+  )
+
+  drawFeatureCard(
+    wholeScreen,
+    x(0.55),
+    y(0.66),
+    cardWidth,
+    cardHeight,
+    "imgs/top-act-placeholder.png",
+    'Single-token Feature'
+  )
+
+  const featureBoxWidth = X(0.6);
+  const featureBoxHeight = y(0.12);
+  const featureBox = wholeScreen.append('rect')
+    .attr('x', x(0.14))
+    .attr('y', y(0.44))
+    .attr('width', featureBoxWidth)
+    .attr('height', featureBoxHeight)
+    .attr('fill', globalColors.lightBlue)
+    .attr('stroke', globalColors.deepBlue)
+    .attr('stroke-width', 2)
+    .attr('rx', 5);
+  
+  // Feature circles
+  const numCircles = 7;
+  for (let i = 0; i < numCircles; i++) {
+    wholeScreen.append('circle')
+      .attr('cx', x(0.14) + (i + 1) / (numCircles + 1) * featureBoxWidth)
+      .attr('cy', y(0.44) + featureBoxHeight / 2)
+      .attr('r', 0.3 * featureBoxHeight)
+      .attr('fill', i % 3 === 2 ? globalColors.blue : globalColors.lightGrey)
+      .attr('stroke', i % 3 === 2 ? globalColors.deepBlue : globalColors.darkGrey)
+      .attr('stroke-width', 2)
+      .attr('class', `feature-circle-${i}`);
+  }
+
+  for (let i = 0; i < 6; i++) {
+    const neuronBox = wholeScreen.select(`.neuron-block-${i}`).nodes()[0];
+    curvedLine(
+      wholeScreen,
+      getBottomRight(neuronBox),
+      getBottomLeft(featureBox),
+      {
+        stroke: globalColors.orange,
+        strokeWidth: 2,
+        curveSide: 'right',
+        curveDistance: 40,
+        arrowEnd: true,
+        arrowSize: 10,
+        opacity: 1 - 0.1 * i
+      }
+    );
+
+    curvedLine(
+      wholeScreen,
+      getTopLeft(featureBox),
+      getTopRight(neuronBox),
+      {
+        stroke: globalColors.deepBlue,
+        strokeWidth: 2,
+        curveSide: 'right',
+        curveDistance: 40,
+        arrowEnd: true,
+        arrowSize: 10,
+        opacity: 1 - 0.1 * i
+      }
+    );
+  }
+
+  wholeScreen.append('text')
+    .attr('x', x(0.14))
+    .attr('y', y(0.44) + featureBoxHeight + y(0.02))
+    .attr('text-anchor', 'start')
+    .attr('font-size', '18px')
+    .attr('dominant-baseline', 'middle')
+    .attr('fill', globalColors.darkGrey)
+    .text('Feature');
+
+  wholeScreen.append('text')
+    .attr('x', x(0.5))
+    .attr('y', y(0.2))
+    .attr('text-anchor', 'middle')
+    .attr('font-size', '20px')
+    .attr('font-weight', 'bold')
+    .attr('dominant-baseline', 'middle')
+    .attr('fill', globalColors.darkGrey)
+    .text('add decoder norms here.');
+  
+  wholeScreen.append('text')
+    .attr('x', x(0.05))
+    .attr('y', y(0.97))
+    .attr('text-anchor', 'start')
+    .attr('font-size', '20px')
+    .attr('font-weight', 'bold')
+    .attr('dominant-baseline', 'middle')
+    .attr('fill', globalColors.textTitle)
+    .text('Interpretation');
 }
 
 function init() {
+  createTransformers();
   createCrosscoder();
 }
 
