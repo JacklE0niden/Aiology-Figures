@@ -288,7 +288,7 @@ function init() {
     cardWidth,
     cardHeight,
     "imgs/initialization-sfns.svg",
-    'Token "vocal"'
+    'Single-token Feature'
     // 'DATASET EXAMPLE'
   );
 
@@ -299,7 +299,7 @@ function init() {
     cardWidth,
     cardHeight,
     "imgs/previous-sfns.svg",
-    'Previous Token "T"'
+    'Previous Token Feature'
   );
 
   const magazineFeatureCard = drawFeatureCard(
@@ -309,7 +309,7 @@ function init() {
     cardWidth,
     cardHeight,
     "imgs/magazine-sfns.svg",
-    "Magazine"
+    "Magazine Names"
   );
 
   const contextFeatureCard = drawFeatureCard(
@@ -319,7 +319,8 @@ function init() {
     wideCardWidth,
     cardHeight,
     "imgs/then-sfns.svg",
-    "Context of Subsequence"
+    "",
+    "Awareness of Time"
   );
 
   // Connect snapshots to cards
