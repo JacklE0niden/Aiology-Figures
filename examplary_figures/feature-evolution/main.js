@@ -99,7 +99,7 @@ function drawFeatureCard(
     .attr("fill", globalColors.white)
     .attr("dominant-baseline", "middle")
     .attr("font-size", `${0.6 * headerHeight}px`)
-    // .attr('font-weight', 'bold')
+    .attr('font-weight', 'bold')
     .attr("text-anchor", "start")
     .text(description || "");
 
@@ -165,9 +165,9 @@ function init() {
 
   // Set up margins and plot area
   const plotWidth = x(0.6);
-  const plotHeight = y(0.8);
-  const plotX = x(0.3);
-  const plotY = y(0);
+  const plotHeight = y(0.9);
+  const plotX = x(0.35);
+  const plotY = y(0.03);
 
   // Create plot area
   const plotArea = wholeScreen
@@ -249,7 +249,7 @@ function init() {
     .attr("fill", globalColors.deepBlue)
     .attr(
       "transform",
-      "rotate(90, " + (plotWidth + 50) + ", " + plotHeight / 2 + ")"
+      "rotate(90, " + (plotWidth + 25) + ", " + plotHeight / 2 + ")"
     )
     .text("Training Loss");
 
@@ -265,7 +265,7 @@ function init() {
   // Add data points for training loss
   plotArea
     .selectAll(".training-points")
-    .data(lossData.training) // Show every 3rd point
+    .data(lossData.training)
     .enter()
     .append("circle")
     .attr("class", "training-points")
@@ -278,47 +278,47 @@ function init() {
     .attr("stroke-width", 2);
 
   // Feature cards
-  const cardWidth = x(0.22);
-  const wideCardWidth = x(0.38);
-  const cardHeight = y(0.13);
+  const cardWidth = x(0.28);
+  const wideCardWidth = x(0.48);
+  const cardHeight = y(0.16);
   const initializationFeatureCard = drawFeatureCard(
     plotArea,
     x(0.1),
     y(0.04),
     cardWidth,
     cardHeight,
-    "imgs/initialization-sfn.svg",
+    "imgs/initialization-sfns.svg",
     'Token "vocal"'
     // 'DATASET EXAMPLE'
   );
 
   const previousTokenFeatureCard = drawFeatureCard(
     plotArea,
-    x(0.23),
+    x(0.21),
     y(0.22),
     cardWidth,
     cardHeight,
-    "imgs/previous-sfn.svg",
+    "imgs/previous-sfns.svg",
     'Previous Token "T"'
   );
 
   const magazineFeatureCard = drawFeatureCard(
     plotArea,
-    x(0.36),
+    x(0.3),
     y(0.41),
     cardWidth,
     cardHeight,
-    "imgs/magazine-sfn.svg",
+    "imgs/magazine-sfns.svg",
     "Magazine"
   );
 
   const contextFeatureCard = drawFeatureCard(
-    plotArea,
-    x(0.01),
-    y(0.66),
+    wholeScreen,
+    x(0.15),
+    y(0.75),
     wideCardWidth,
     cardHeight,
-    "imgs/then-sfn.svg",
+    "imgs/then-sfns.svg",
     "Context of Subsequence"
   );
 
@@ -364,7 +364,7 @@ function init() {
       .attr("x", x + 5)
       .attr("y", y + 5)
       .attr("text-anchor", "start")
-      .attr("font-size", "14px")
+      .attr("font-size", "24px")
       .attr("dominant-baseline", "hanging")
       .text(title);
 
@@ -372,9 +372,9 @@ function init() {
     const descriptionText = annotationArea
       .append("text")
       .attr("x", x + 5)
-      .attr("y", y + 25)
+      .attr("y", y + 35)
       .attr("text-anchor", "start")
-      .attr("font-size", "12px")
+      .attr("font-size", "18px")
       .attr("dominant-baseline", "hanging")
       .text(description)
       .call(wrap);
@@ -382,7 +382,7 @@ function init() {
     const bbox = descriptionText.node().getBBox();
     annotationArea
       .append("rect")
-      .attr("x", bbox.x + bbox.width + 5)
+      .attr("x", x + width)
       .attr("y", bbox.y - 25)
       .attr("width", 3)
       .attr("height", bbox.height + 25)
@@ -406,60 +406,101 @@ function init() {
     });
   }
   const xPadding = x(0.02);
-  const width = x(0.25);
+  const width = x(0.3);
 
   drawAnnotation(
     xPadding,
-    y(0.15),
+    y(0.1),
     width,
     y(0.15),
     (title = "1. Initialization Features"),
     (description =
-      "Initialization features present from random initialization that typically capture token-specific patterns independent of contextual information."),
+      "Features activating on specific tokens exist at randomly initialized Transformers."),
     (connectedSnapshotIdx = [0])
   );
   drawAnnotation(
     xPadding,
-    y(0.3),
+    y(0.25),
     width,
     y(0.15),
     (title = "2. Learning Zipf's Law"),
     (description =
-      "During early training, the model learns statistical regularities such as unigram and bigram token distributions, reducing perplexity through frequency-based predictions."),
+      "During early training, the model learns statistical regularities such as unigram and bigram token distributions."),
     (connectedSnapshotIdx = [5])
   );
   drawAnnotation(
     xPadding,
-    y(0.46),
+    y(0.44),
     width,
     y(0.15),
     (title = "3. Early Emergent Features"),
     (description =
-      "Emergent features begin appearing in superposition around the critical transition point, including previous token patterns, grammatical structures, and specific entity recognition."),
+      "Most features begin to emerge at this point, after the statistical learning phase."),
     (connectedSnapshotIdx = [10, 11])
   );
   drawAnnotation(
     xPadding,
-    y(0.62),
+    y(0.6),
     width,
     y(0.15),
     (title = "4. Context-aware Features"),
     (description =
-      "Complex features emerge in later training stages, including context-dependent patterns that identify specific sentence structures, semantic relationships, and sophisticated linguistic constructions."),
+      "Complex features emerge in later training stages, e.g., sentence structures and semantic relationships."),
     (connectedSnapshotIdx = [20])
   );
   // drawAnnotation(x(0.02), y(0.6), x(0.2), y(0.15), 'Context', 'The context of the example.');
 
   // var wrap = d3.textwrap().bounds({ width: width, height: y(0.15) });
-  annotationArea
-    .append("text")
-    .attr("x", x(0.025))
-    .attr("y", y(0))
+  // annotationArea
+  //   .append("text")
+  //   .attr("x", x(0.025))
+  //   .attr("y", y(0))
+  //   .attr("text-anchor", "start")
+  //   .attr("dominant-baseline", "hanging")
+  //   .attr("font-size", "14px")
+  //   .attr("font-weight", "bold")
+  //   .text("Overview of Feature Evolution in Language Model Pretraining");
+
+  phaseChangeX = xScale(10) + plotX
+  wholeScreen.append('rect')
+    .attr('x', phaseChangeX)
+    .attr('y', 0)
+    .attr('width', x(0.95) - phaseChangeX)
+    .attr('height', plotHeight + plotY)
+    .attr('fill', globalColors.lightBlue)
+    .attr('opacity', 0.15)
+    .lower()
+  
+  wholeScreen.append('rect')
+    .attr('x', plotX)
+    .attr('y', 0)
+    .attr('width', xScale(10))
+    .attr('height', plotHeight + plotY)
+    .attr('fill', globalColors.lightOrange)
+    .attr('opacity', 0.15)
+    .lower()
+  
+  wholeScreen.append('text')
+    .attr('x', phaseChangeX + x(0.01))
+    .attr('y', y(0.01))
+    .attr('font-size', '18px')
     .attr("text-anchor", "start")
     .attr("dominant-baseline", "hanging")
-    .attr("font-size", "14px")
-    .attr("font-weight", "bold")
-    .text("Overview of Feature Evolution in Language Model Pretraining");
+    .attr('font-weight', 'bold')
+    .attr('fill', globalColors.darkGrey)
+    .text("Feature Learning Phase")
+    .lower()
+  
+  wholeScreen.append('text')
+    .attr('x', phaseChangeX - x(0.01))
+    .attr('y', y(0.01))
+    .attr('font-size', '18px')
+    .attr("text-anchor", "end")
+    .attr("dominant-baseline", "hanging")
+    .attr('font-weight', 'bold')
+    .attr('fill', globalColors.darkGrey)
+    .text("Statistical Learning Phase")
+    .lower()
 }
 // Function to export SVG to file
 function exportSVG() {
