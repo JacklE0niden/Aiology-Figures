@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="350" height="105.60000000000002" viewBox="0 0 350 105.60000000000002" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .text-element {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        fill: #333;
+        dominant-baseline: alphabetic;
+        white-space: pre;
+      }
+    </style>
+    <clipPath id="visibleArea">
+      <rect x="0" y="0" width="350" height="105.60000000000002"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#visibleArea)">
+    <rect x="0" y="1.5999999999999996" width="35.8203125" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="0" y="16" class="text-element">ation</text>
+    <text x="35.8203125" y="16" class="text-element">, a re-enrollment startup, told</text>
+    <rect x="248.0703125" y="1.5999999999999996" width="76.40625" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="248.0703125" y="16" class="text-element"> Education</text>
+    <text x="324.4765625" y="16" class="text-element"> Dive.</text>
+    <text x="0" y="37.2" class="text-element">originally published by</text>
+    <rect x="161.8515625" y="22.800000000000004" width="87.875" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="161.8515625" y="37.2" class="text-element"> Technology</text>
+    <text x="249.7265625" y="37.2" class="text-element">review.com. Read</text>
+    <text x="0" y="58.400000000000006" class="text-element">As</text>
+    <rect x="18.375" y="44.00000000000001" width="76.40625" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="18.375" y="58.400000000000006" class="text-element"> Education</text>
+    <text x="94.78125" y="58.400000000000006" class="text-element"> Week reported earlier this year, teen voters</text>
+    <text x="0" y="79.60000000000001" class="text-element">On February 1, 2013,</text>
+    <rect x="149.34375" y="65.2" width="4.1875" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="149.34375" y="79.60000000000001" class="text-element"> </text>
+    <rect x="153.53125" y="65.2" width="102.03125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="153.53125" y="79.60000000000001" class="text-element">Entertainment</text>
+    <text x="255.5625" y="79.60000000000001" class="text-element"> Weekly debuted the cover</text>
+    <text x="0" y="100.80000000000001" class="text-element">editor of</text>
+    <rect x="61.09375" y="86.4" width="61.5390625" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="61.09375" y="100.80000000000001" class="text-element"> Religion</text>
+    <text x="122.6328125" y="100.80000000000001" class="text-element"> Watch, a monthly publication reporting</text>
+  </g>
+</svg>

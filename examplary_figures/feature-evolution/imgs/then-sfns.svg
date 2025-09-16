@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="600" height="105.60000000000002" viewBox="0 0 600 105.60000000000002" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .text-element {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        fill: #333;
+        dominant-baseline: alphabetic;
+        white-space: pre;
+      }
+    </style>
+    <clipPath id="visibleArea">
+      <rect x="0" y="0" width="600" height="105.60000000000002"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#visibleArea)">
+    <text x="0" y="16" class="text-element">structure</text>
+    <rect x="65.984375" y="1.5999999999999996" width="77.375" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="65.984375" y="16" class="text-element"> to a JSON</text>
+    <rect x="143.359375" y="1.5999999999999996" width="31.421875" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="143.359375" y="16" class="text-element">-like</text>
+    <rect x="174.78125" y="1.5999999999999996" width="45.5546875" height="19.2" fill="#ffcc80" stroke="none"/>
+    <text x="174.78125" y="16" class="text-element"> string</text>
+    <rect x="220.3359375" y="1.5999999999999996" width="4.4375" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="220.3359375" y="16" class="text-element">.</text>
+    <rect x="224.7734375" y="1.5999999999999996" width="31.9453125" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="224.7734375" y="16" class="text-element"> The</text>
+    <rect x="256.71875" y="1.5999999999999996" width="66.984375" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="256.71875" y="16" class="text-element"> resulting</text>
+    <rect x="323.703125" y="1.5999999999999996" width="45.5546875" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="323.703125" y="16" class="text-element"> string</text>
+    <rect x="369.2578125" y="1.5999999999999996" width="52.53125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="369.2578125" y="16" class="text-element"> is then</text>
+    <rect x="421.7890625" y="1.5999999999999996" width="58.125" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="421.7890625" y="16" class="text-element"> directly</text>
+    <rect x="479.9140625" y="1.5999999999999996" width="16" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="479.9140625" y="16" class="text-element">↵</text>
+    <rect x="495.9140625" y="1.5999999999999996" width="11.421875" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="495.9140625" y="16" class="text-element"> *</text>
+    <rect x="507.3359375" y="1.5999999999999996" width="58.9765625" height="19.2" fill="#ffcc80" stroke="none"/>
+    <text x="507.3359375" y="16" class="text-element"> append</text>
+    <rect x="566.3125" y="1.5999999999999996" width="7.234375" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="566.3125" y="16" class="text-element">-</text>
+    <rect x="573.546875" y="1.5999999999999996" width="30.59375" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="573.546875" y="16" class="text-element">able</text>
+    <text x="0" y="37.2" class="text-element">behind everything</text>
+    <rect x="130.296875" y="22.800000000000004" width="4.4375" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="130.296875" y="37.2" class="text-element">.</text>
+    <text x="134.734375" y="37.2" class="text-element">↵</text>
+    <rect x="150.734375" y="22.800000000000004" width="93.6015625" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="150.734375" y="37.2" class="text-element">These things</text>
+    <rect x="244.3359375" y="22.800000000000004" width="95.96875" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="244.3359375" y="37.2" class="text-element"> then get into</text>
+    <rect x="340.3046875" y="22.800000000000004" width="73.78125" height="19.2" fill="#ffcc80" stroke="none"/>
+    <text x="340.3046875" y="37.2" class="text-element"> packages</text>
+    <rect x="414.0859375" y="22.800000000000004" width="4.4375" height="19.2" fill="#ffcc80" stroke="none"/>
+    <text x="414.0859375" y="37.2" class="text-element">,</text>
+    <rect x="418.5234375" y="22.800000000000004" width="46.75" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="418.5234375" y="37.2" class="text-element"> which</text>
+    <rect x="465.2734375" y="22.800000000000004" width="27.078125" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="465.2734375" y="37.2" class="text-element"> are</text>
+    <rect x="492.3515625" y="22.800000000000004" width="36.640625" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="492.3515625" y="37.2" class="text-element"> then</text>
+    <rect x="528.9921875" y="22.800000000000004" width="39.6171875" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="528.9921875" y="37.2" class="text-element"> used</text>
+    <rect x="568.609375" y="22.800000000000004" width="24.234375" height="19.2" fill="#ffcc80" stroke="none"/>
+    <text x="568.609375" y="37.2" class="text-element"> for</text>
+    <rect x="592.84375" y="22.800000000000004" width="145.21875" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="592.84375" y="37.2" class="text-element"> lots of applications.</text>
+    <text x="0" y="58.400000000000006" class="text-element">and</text>
+    <rect x="27.0546875" y="44.00000000000001" width="86.90625" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="27.0546875" y="58.400000000000006" class="text-element"> required no</text>
+    <text x="113.9609375" y="58.400000000000006" class="text-element"> treatment</text>
+    <rect x="189" y="44.00000000000001" width="51.171875" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="189" y="58.400000000000006" class="text-element"> before</text>
+    <rect x="240.171875" y="44.00000000000001" width="44.8671875" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="240.171875" y="58.400000000000006" class="text-element"> going</text>
+    <rect x="285.0390625" y="44.00000000000001" width="46.328125" height="19.2" fill="#ffcc80" stroke="none"/>
+    <text x="285.0390625" y="58.400000000000006" class="text-element"> to the</text>
+    <rect x="331.3671875" y="44.00000000000001" width="25.859375" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="331.3671875" y="58.400000000000006" class="text-element"> sm</text>
+    <text x="357.2265625" y="58.400000000000006" class="text-element">el</text>
+    <rect x="369.7890625" y="44.00000000000001" width="19.9921875" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="369.7890625" y="58.400000000000006" class="text-element">ter</text>
+    <text x="389.78125" y="58.400000000000006" class="text-element">. The rock with less copper</text>
+    <rect x="584.765625" y="44.00000000000001" width="32.609375" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="584.765625" y="58.400000000000006" class="text-element"> was</text>
+    <rect x="0" y="65.2" width="160.3203125" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="0" y="79.60000000000001" class="text-element">into renewable natural</text>
+    <rect x="160.3203125" y="65.2" width="30.203125" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="160.3203125" y="79.60000000000001" class="text-element"> gas</text>
+    <rect x="190.5234375" y="65.2" width="4.4375" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="190.5234375" y="79.60000000000001" class="text-element">.</text>
+    <rect x="194.9609375" y="65.2" width="13.65625" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="194.9609375" y="79.60000000000001" class="text-element"> It</text>
+    <rect x="208.6171875" y="65.2" width="27.375" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="208.6171875" y="79.60000000000001" class="text-element"> will</text>
+    <rect x="235.9921875" y="65.2" width="36.640625" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="235.9921875" y="79.60000000000001" class="text-element"> then</text>
+    <rect x="272.6328125" y="65.2" width="4.1875" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="272.6328125" y="79.60000000000001" class="text-element"> </text>
+    <rect x="276.8203125" y="65.2" width="18.34375" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="276.8203125" y="79.60000000000001" class="text-element">be</text>
+    <rect x="295.1640625" y="65.2" width="39.6171875" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="295.1640625" y="79.60000000000001" class="text-element"> used</text>
+    <rect x="334.78125" y="65.2" width="67.5546875" height="19.2" fill="#ffcc80" stroke="none"/>
+    <text x="334.78125" y="79.60000000000001" class="text-element"> to power</text>
+    <rect x="402.3359375" y="65.2" width="70.4609375" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="402.3359375" y="79.60000000000001" class="text-element"> the city&#39;s</text>
+    <text x="472.796875" y="79.60000000000001" class="text-element"> fleet of waste collection</text>
+    <rect x="0" y="86.4" width="14.5234375" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="0" y="100.80000000000001" class="text-element">to</text>
+    <rect x="14.5234375" y="86.4" width="58.9921875" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="14.5234375" y="100.80000000000001" class="text-element"> convert</text>
+    <rect x="73.515625" y="86.4" width="185.3359375" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="73.515625" y="100.80000000000001" class="text-element"> it into a Javascript object</text>
+    <rect x="258.8515625" y="86.4" width="31.2421875" height="19.2" fill="#ffb74d" stroke="none"/>
+    <text x="258.8515625" y="100.80000000000001" class="text-element"> and</text>
+    <rect x="290.09375" y="86.4" width="38.125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="290.09375" y="100.80000000000001" class="text-element"> pass</text>
+    <rect x="328.21875" y="86.4" width="13.328125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="328.21875" y="100.80000000000001" class="text-element"> it</text>
+    <rect x="341.546875" y="86.4" width="95.2265625" height="19.2" fill="#ffcc80" stroke="none"/>
+    <text x="341.546875" y="100.80000000000001" class="text-element"> to a function</text>
+    <rect x="436.7734375" y="86.4" width="40.6953125" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="436.7734375" y="100.80000000000001" class="text-element"> node</text>
+    <text x="477.46875" y="100.80000000000001" class="text-element">.↵↵Given below sample XML,</text>
+  </g>
+</svg>

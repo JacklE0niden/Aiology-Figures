@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="350" height="105.60000000000002" viewBox="100 0 350 105.60000000000002" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .text-element {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        fill: #333;
+        dominant-baseline: alphabetic;
+        white-space: pre;
+      }
+    </style>
+    <clipPath id="visibleArea">
+      <rect x="100" y="0" width="350" height="105.60000000000002"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#visibleArea)">
+    <text x="0" y="16" class="text-element">at ReUp </text>
+    <rect x="60.1953125" y="1.5999999999999996" width="69.828125" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="60.1953125" y="16" class="text-element">Education</text>
+    <text x="130.0234375" y="16" class="text-element">, a re-enrollment startup, told </text>
+    <rect x="341.96875" y="1.5999999999999996" width="69.828125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="341.96875" y="16" class="text-element">Education</text>
+    <text x="411.796875" y="16" class="text-element"> Dive.</text>
+    <text x="8" y="37.2" class="text-element">This article was originally published by </text>
+    <rect x="282.71875" y="22.800000000000004" width="8.3828125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="282.71875" y="37.2" class="text-element">T</text>
+    <rect x="291.1015625" y="22.800000000000004" width="73.65625" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="291.1015625" y="37.2" class="text-element">echnology</text>
+    <text x="364.7578125" y="37.2" class="text-element">review.com.</text>
+    <text x="103" y="58.400000000000006" class="text-element">As </text>
+    <rect x="124.4921875" y="44.00000000000001" width="69.828125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="124.4921875" y="58.400000000000006" class="text-element">Education</text>
+    <text x="194.3203125" y="58.400000000000006" class="text-element"> Week reported earlier this year, teen voters</text>
+    <text x="103" y="79.60000000000001" class="text-element">Paul Schulick confirmed to </text>
+    <rect x="293.7421875" y="65.2" width="75.625" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="293.7421875" y="79.60000000000001" class="text-element">Nutritional</text>
+    <text x="369.3671875" y="79.60000000000001" class="text-element"> Outlook that P&amp;G</text>
+    <text x="103" y="100.80000000000001" class="text-element">founding editor of </text>
+    <rect x="236.8203125" y="86.4" width="56.9453125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="236.8203125" y="100.80000000000001" class="text-element">Religion</text>
+    <text x="293.765625" y="100.80000000000001" class="text-element"> Watch, a monthly publication</text>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="350" height="105.60000000000002" viewBox="0 0 350 105.60000000000002" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .text-element {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui;
+        font-size: 16px;
+        fill: #333;
+        dominant-baseline: alphabetic;
+        white-space: pre;
+      }
+    </style>
+    <clipPath id="visibleArea">
+      <rect x="0" y="0" width="350" height="105.60000000000002"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#visibleArea)">
+    <text x="0" y="16" class="text-element">THE MURDER OF EMMET</text>
+    <rect x="185.625" y="1.5999999999999996" width="23.84375" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="185.625" y="16" class="text-element">T T</text>
+    <rect x="209.46875" y="1.5999999999999996" width="21.515625" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="209.46875" y="16" class="text-element">ILL</text>
+    <text x="230.984375" y="16" class="text-element">. He is also the co-founder</text>
+    <text x="0" y="37.2" class="text-element">movies that include &quot;T</text>
+    <rect x="162.0703125" y="22.800000000000004" width="23.7109375" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="162.0703125" y="37.2" class="text-element">ron</text>
+    <text x="185.78125" y="37.2" class="text-element"> Legacy&quot; and &quot;Oblivion.&quot;</text>
+    <text x="0" y="58.400000000000006" class="text-element">on Aerith, it&#39;s &quot;T</text>
+    <rect x="116.8125" y="44.00000000000001" width="37.390625" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="116.8125" y="58.400000000000006" class="text-element">empt</text>
+    <rect x="154.203125" y="44.00000000000001" width="30.34375" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="154.203125" y="58.400000000000006" class="text-element">ress</text>
+    <text x="184.546875" y="58.400000000000006" class="text-element">.&quot; That song </text>
+    <rect x="276" y="44.00000000000001" width="11.703125" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="276" y="58.400000000000006" class="text-element">is</text>
+    <text x="287.703125" y="58.400000000000006" class="text-element"> just too good and wi</text>
+    <text x="0" y="79.60000000000001" class="text-element">a Harlequin T</text>
+    <rect x="96.265625" y="65.2" width="37.390625" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="96.265625" y="79.60000000000001" class="text-element">empt</text>
+    <rect x="133.65625" y="65.2" width="35.8203125" height="19.2" fill="#ffcc80" stroke="none"/>
+    <text x="133.65625" y="79.60000000000001" class="text-element">ation</text>
+    <text x="169.4765625" y="79.60000000000001" class="text-element"> novel, published in 2000, and originally titled</text>
+    <text x="0" y="100.80000000000001" class="text-element">Window T</text>
+    <rect x="72.2734375" y="86.4" width="18.1640625" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="72.2734375" y="100.80000000000001" class="text-element">int</text>
+    <rect x="90.4375" y="86.4" width="4.4375" height="19.2" fill="#ffe0b3" stroke="none"/>
+    <text x="90.4375" y="100.80000000000001" class="text-element">,</text>
+    <rect x="94.875" y="86.4" width="4.1875" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="94.875" y="100.80000000000001" class="text-element"> </text>
+    <rect x="99.0625" y="86.4" width="90.203125" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="99.0625" y="100.80000000000001" class="text-element">Carpet Floor</text>
+    <text x="189.265625" y="100.80000000000001" class="text-element"> mat</text>
+    <rect x="221.078125" y="86.4" width="12.5" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="221.078125" y="100.80000000000001" class="text-element">s,</text>
+    <text x="233.578125" y="100.80000000000001" class="text-element"> Nitro Filled T</text>
+    <rect x="329.65625" y="86.4" width="26.078125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="329.65625" y="100.80000000000001" class="text-element">ires</text>
+    <rect x="355.734375" y="86.4" width="4.4375" height="19.2" fill="#fff5e6" stroke="none"/>
+    <text x="355.734375" y="100.80000000000001" class="text-element">,</text>
+  </g>
+</svg>

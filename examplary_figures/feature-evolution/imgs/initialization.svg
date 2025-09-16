@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="350" height="105.60000000000002" viewBox="0 0 350 105.60000000000002" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .text-element {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        fill: #333;
+        dominant-baseline: alphabetic;
+        white-space: pre;
+      }
+    </style>
+    <clipPath id="visibleArea">
+      <rect x="0" y="0" width="350" height="105.60000000000002"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#visibleArea)">
+    <text x="0" y="16" class="text-element">Ziv Przytyk said that the </text>
+    <rect x="172.3046875" y="1.5999999999999996" width="36.4453125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="172.3046875" y="16" class="text-element">vocal</text>
+    <text x="208.75" y="16" class="text-element">ist for The Damn Truth has a voice like Janis Joplin&#39;s. Sounds good!</text>
+    <text x="0" y="37.2" class="text-element">and the stuttering drums stall. The </text>
+    <rect x="246.1328125" y="22.800000000000004" width="36.4453125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="246.1328125" y="37.2" class="text-element">vocal</text>
+    <text x="282.578125" y="37.2" class="text-element"> </text>
+    <text x="286.9609375" y="37.2" class="text-element">processing and production here is also of</text>
+    <text x="0" y="58.400000000000006" class="text-element">at centre stage the </text>
+    <rect x="136.2421875" y="44.00000000000001" width="36.4453125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="136.2421875" y="58.400000000000006" class="text-element">vocal</text>
+    <text x="172.6875" y="58.400000000000006" class="text-element"> </text>
+    <text x="177.0703125" y="58.400000000000006" class="text-element">virtuosity of Brigitte Beraha and James Gilchrist. Expe</text>
+    <text x="0" y="79.60000000000001" class="text-element">Sometimes the </text>
+    <rect x="109.8671875" y="65.2" width="32.5703125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="109.8671875" y="79.60000000000001" class="text-element">voca</text>
+    <rect x="142.4375" y="65.2" width="3.875" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="142.4375" y="79.60000000000001" class="text-element">l</text>
+    <text x="146.3125" y="79.60000000000001" class="text-element"> </text>
+    <text x="150.6953125" y="79.60000000000001" class="text-element">chorus of the previously recorded arrangement was </text>
+    <text x="0" y="100.80000000000001" class="text-element">horrendous decisions. Grisetti is the </text>
+    <rect x="255.734375" y="86.4" width="36.4453125" height="19.2" fill="#ffa726" stroke="none"/>
+    <text x="255.734375" y="100.80000000000001" class="text-element">vocal</text>
+    <text x="292.1796875" y="100.80000000000001" class="text-element"> </text>
+    <text x="296.5625" y="100.80000000000001" class="text-element">standout of the bunch as Ni</text>
+  </g>
+</svg>
