@@ -336,7 +336,7 @@ function init() {
         stroke: globalColors.blue,
         strokeWidth: 1.4,
         dasharray: "6,4",
-        opacity: 0.6,
+        // opacity: 0.6,
       }
     );
   }
@@ -365,7 +365,7 @@ function init() {
       .attr("x", x + 5)
       .attr("y", y + 5)
       .attr("text-anchor", "start")
-      .attr("font-size", "24px")
+      .attr("font-size", "26px")
       .attr("dominant-baseline", "hanging")
       .text(title);
 
@@ -375,7 +375,7 @@ function init() {
       .attr("x", x + 5)
       .attr("y", y + 35)
       .attr("text-anchor", "start")
-      .attr("font-size", "18px")
+      .attr("font-size", "20px")
       .attr("dominant-baseline", "hanging")
       .text(description)
       .call(wrap);
@@ -383,7 +383,7 @@ function init() {
     const bbox = descriptionText.node().getBBox();
     annotationArea
       .append("rect")
-      .attr("x", x + width)
+      .attr("x", x + width + 5)
       .attr("y", bbox.y - 25)
       .attr("width", 3)
       .attr("height", bbox.height + 25)
@@ -392,7 +392,7 @@ function init() {
     connectedSnapshotIdx.forEach((idx) => {
       line(
         wholeScreen,
-        { x: bbox.x + bbox.width + 5, y: bbox.y },
+        { x: x + width + 5, y: bbox.y },
         {
           x: xScale(idx) + plotX,
           y: yScale(lossData.training[idx].loss) + plotY,
@@ -401,7 +401,7 @@ function init() {
           stroke: globalColors.grey,
           strokeWidth: 1.4,
           dasharray: "6,4",
-          opacity: 0.6,
+          // opacity: 0.8,
         }
       ).lower();
     });
@@ -416,17 +416,17 @@ function init() {
     y(0.15),
     (title = "1. Initialization Features"),
     (description =
-      "Features activating on specific tokens exist at randomly initialized Transformers."),
+      "Features activating on specific tokens exist at initialization."),
     (connectedSnapshotIdx = [0])
   );
   drawAnnotation(
     xPadding,
-    y(0.25),
+    y(0.26),
     width,
     y(0.15),
     (title = "2. Learning Zipf's Law"),
     (description =
-      "During early training, the model learns statistical regularities such as unigram and bigram token distributions."),
+      "During early training, the model learns statistical regularities."),
     (connectedSnapshotIdx = [5])
   );
   drawAnnotation(
@@ -434,9 +434,9 @@ function init() {
     y(0.44),
     width,
     y(0.15),
-    (title = "3. Early Emergent Features"),
+    (title = "3. Feature Emergence"),
     (description =
-      "Most features begin to emerge at this point, after the statistical learning phase."),
+      "Most features begin to emerge at this point."),
     (connectedSnapshotIdx = [10, 11])
   );
   drawAnnotation(
@@ -444,9 +444,9 @@ function init() {
     y(0.6),
     width,
     y(0.15),
-    (title = "4. Context-aware Features"),
+    (title = "4. Complex Features"),
     (description =
-      "Complex features emerge in later training stages, e.g., sentence structures and semantic relationships."),
+      "Complex features (e.g., sentence structures) form in later training stages."),
     (connectedSnapshotIdx = [20])
   );
   // drawAnnotation(x(0.02), y(0.6), x(0.2), y(0.15), 'Context', 'The context of the example.');
