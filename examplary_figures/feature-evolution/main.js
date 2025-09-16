@@ -294,7 +294,7 @@ function init() {
 
   const previousTokenFeatureCard = drawFeatureCard(
     plotArea,
-    x(0.21),
+    x(0.23),
     y(0.22),
     cardWidth,
     cardHeight,
