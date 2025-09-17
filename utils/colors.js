@@ -25,6 +25,7 @@ const globalColors = {
   orange,
   textGrey,
   textTitle,
+  deepDarkGrey,
 };
 
 function hexToRgb(hex) {
