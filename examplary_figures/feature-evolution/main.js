@@ -46,6 +46,8 @@ const lossData = {
     { ckpt: 27, loss: 0.55 },
     { ckpt: 28, loss: 0.5 },
     { ckpt: 29, loss: 0.45 },
+    { ckpt: 30, loss: 0.4 },
+    { ckpt: 31, loss: 0.35 },
   ],
 };
 
@@ -175,7 +177,7 @@ function init() {
     .attr("transform", `translate(${plotX}, ${plotY})`);
 
   // Set up scales
-  const xScale = d3.scaleLinear().domain([-1, 30]).range([0, plotWidth]);
+  const xScale = d3.scaleLinear().domain([-1, 32]).range([0, plotWidth]);
 
   const yScale = d3.scaleLinear().domain([0, 4.7]).range([plotHeight, 0]);
 
@@ -237,7 +239,7 @@ function init() {
     .attr("y", plotHeight + 50)
     .attr("text-anchor", "middle")
     .attr("font-size", "16px")
-    .attr("fill", globalColors.deepBlue)
+    .attr("fill", globalColors.deepDarkGrey)
     .text("Training Snapshots");
 
   plotArea
@@ -246,7 +248,7 @@ function init() {
     .attr("y", plotHeight / 2)
     .attr("text-anchor", "middle")
     .attr("font-size", "16px")
-    .attr("fill", globalColors.deepBlue)
+    .attr("fill", globalColors.deepDarkGrey)
     .attr(
       "transform",
       "rotate(90, " + (plotWidth + 25) + ", " + plotHeight / 2 + ")"
@@ -343,7 +345,7 @@ function init() {
 
   connectSnapshotToCard(0, initializationFeatureCard, getLeft);
   connectSnapshotToCard(10, previousTokenFeatureCard, getBottomLeft);
-  connectSnapshotToCard(11, magazineFeatureCard, getLeft);
+  connectSnapshotToCard(12, magazineFeatureCard, getLeft);
   connectSnapshotToCard(20, contextFeatureCard, getRight);
 
   // Annotation area
@@ -430,7 +432,7 @@ function init() {
     (title = "Learning Zipf's Law"),
     (description =
       "During early training, the model learns statistical regularities."),
-    (connectedSnapshotIdx = [5])
+    (connectedSnapshotIdx = [1, 3, 5, 7])
   );
   drawAnnotation(
     xPadding,
@@ -439,7 +441,7 @@ function init() {
     y(0.15),
     (title = "Feature Emergence"),
     (description = "Most features begin to emerge at this point."),
-    (connectedSnapshotIdx = [10, 11])
+    (connectedSnapshotIdx = [10, 12])
   );
   drawAnnotation(
     xPadding,
