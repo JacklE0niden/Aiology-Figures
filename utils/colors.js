@@ -9,6 +9,8 @@ const grey = "#d5d6da";
 const lightOrange = "#ffd9b3";
 const deepDarkGrey = "#4b5563";
 const orange = "#ff8000";
+const textGrey = "#666";
+const textTitle = black;
 
 const globalColors = {
   blue,
