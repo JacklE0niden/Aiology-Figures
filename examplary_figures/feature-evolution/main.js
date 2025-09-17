@@ -95,11 +95,11 @@ function drawFeatureCard(
   group
     .append("text")
     .attr("x", PADDING)
-    .attr("y", PADDING + 2)
+    .attr("y", PADDING + 4.08)
     .attr("fill", globalColors.white)
     .attr("dominant-baseline", "middle")
     .attr("font-size", `${0.6 * headerHeight}px`)
-    .attr('font-weight', 'bold')
+    .attr("font-weight", "bold")
     .attr("text-anchor", "start")
     .text(description || "");
 
@@ -108,7 +108,7 @@ function drawFeatureCard(
     group
       .append("text")
       .attr("x", width - PADDING + 3)
-      .attr("y", PADDING + 2)
+      .attr("y", PADDING + 4.08)
       .attr("fill", globalColors.white)
       .attr("dominant-baseline", "middle")
       .attr("font-size", `${0.6 * headerHeight}px`)
@@ -288,7 +288,7 @@ function init() {
     cardWidth,
     cardHeight,
     "imgs/initialization-sfns.svg",
-    'Single-token Feature'
+    "Single-token Feature"
     // 'DATASET EXAMPLE'
   );
 
@@ -299,7 +299,7 @@ function init() {
     cardWidth,
     cardHeight,
     "imgs/previous-sfns.svg",
-    'Previous Token Feature'
+    "Previous Token Feature"
   );
 
   const magazineFeatureCard = drawFeatureCard(
@@ -365,8 +365,10 @@ function init() {
       .attr("x", x + 5)
       .attr("y", y + 5)
       .attr("text-anchor", "start")
-      .attr("font-size", "26px")
+      .attr("font-size", "18px")
+      .attr("font-weight", "bold")
       .attr("dominant-baseline", "hanging")
+      .attr("fill", globalColors.deepDarkGrey)
       .text(title);
 
     var wrap = d3.textwrap().bounds({ width: width, height: height });
@@ -375,7 +377,8 @@ function init() {
       .attr("x", x + 5)
       .attr("y", y + 35)
       .attr("text-anchor", "start")
-      .attr("font-size", "20px")
+      .attr("font-size", "16px")
+      .attr("fill", globalColors.deepDarkGrey)
       .attr("dominant-baseline", "hanging")
       .text(description)
       .call(wrap);
@@ -406,15 +409,15 @@ function init() {
       ).lower();
     });
   }
-  const xPadding = x(0.02);
-  const width = x(0.3);
+  const xPadding = x(0.07);
+  const width = x(0.25);
 
   drawAnnotation(
     xPadding,
     y(0.1),
     width,
     y(0.15),
-    (title = "1. Initialization Features"),
+    (title = "Initialization Features"),
     (description =
       "Features activating on specific tokens exist at initialization."),
     (connectedSnapshotIdx = [0])
@@ -424,7 +427,7 @@ function init() {
     y(0.26),
     width,
     y(0.15),
-    (title = "2. Learning Zipf's Law"),
+    (title = "Learning Zipf's Law"),
     (description =
       "During early training, the model learns statistical regularities."),
     (connectedSnapshotIdx = [5])
@@ -434,9 +437,8 @@ function init() {
     y(0.44),
     width,
     y(0.15),
-    (title = "3. Feature Emergence"),
-    (description =
-      "Most features begin to emerge at this point."),
+    (title = "Feature Emergence"),
+    (description = "Most features begin to emerge at this point."),
     (connectedSnapshotIdx = [10, 11])
   );
   drawAnnotation(
@@ -444,7 +446,7 @@ function init() {
     y(0.6),
     width,
     y(0.15),
-    (title = "4. Complex Features"),
+    (title = "Complex Features"),
     (description =
       "Complex features (e.g., sentence structures) form in later training stages."),
     (connectedSnapshotIdx = [20])
@@ -462,46 +464,50 @@ function init() {
   //   .attr("font-weight", "bold")
   //   .text("Overview of Feature Evolution in Language Model Pretraining");
 
-  phaseChangeX = xScale(10) + plotX
-  wholeScreen.append('rect')
-    .attr('x', phaseChangeX)
-    .attr('y', 0)
-    .attr('width', x(0.95) - phaseChangeX)
-    .attr('height', plotHeight + plotY)
-    .attr('fill', globalColors.lightBlue)
-    .attr('opacity', 0.15)
-    .lower()
-  
-  wholeScreen.append('rect')
-    .attr('x', plotX)
-    .attr('y', 0)
-    .attr('width', xScale(10))
-    .attr('height', plotHeight + plotY)
-    .attr('fill', globalColors.lightOrange)
-    .attr('opacity', 0.15)
-    .lower()
-  
-  wholeScreen.append('text')
-    .attr('x', phaseChangeX + x(0.01))
-    .attr('y', y(0.01))
-    .attr('font-size', '18px')
+  phaseChangeX = xScale(10) + plotX;
+  wholeScreen
+    .append("rect")
+    .attr("x", phaseChangeX)
+    .attr("y", 0)
+    .attr("width", x(0.95) - phaseChangeX)
+    .attr("height", plotHeight + plotY)
+    .attr("fill", globalColors.lightBlue)
+    .attr("opacity", 0.15)
+    .lower();
+
+  wholeScreen
+    .append("rect")
+    .attr("x", plotX)
+    .attr("y", 0)
+    .attr("width", xScale(10))
+    .attr("height", plotHeight + plotY)
+    .attr("fill", globalColors.lightOrange)
+    .attr("opacity", 0.15)
+    .lower();
+
+  wholeScreen
+    .append("text")
+    .attr("x", phaseChangeX + x(0.01))
+    .attr("y", y(0.01))
+    .attr("font-size", "18px")
     .attr("text-anchor", "start")
     .attr("dominant-baseline", "hanging")
-    .attr('font-weight', 'bold')
-    .attr('fill', globalColors.darkGrey)
+    .attr("font-weight", "bold")
+    .attr("fill", globalColors.darkGrey)
     .text("Feature Learning Phase")
-    .lower()
-  
-  wholeScreen.append('text')
-    .attr('x', phaseChangeX - x(0.01))
-    .attr('y', y(0.01))
-    .attr('font-size', '18px')
+    .lower();
+
+  wholeScreen
+    .append("text")
+    .attr("x", phaseChangeX - x(0.01))
+    .attr("y", y(0.01))
+    .attr("font-size", "18px")
     .attr("text-anchor", "end")
     .attr("dominant-baseline", "hanging")
-    .attr('font-weight', 'bold')
-    .attr('fill', globalColors.darkGrey)
+    .attr("font-weight", "bold")
+    .attr("fill", globalColors.darkGrey)
     .text("Statistical Learning Phase")
-    .lower()
+    .lower();
 }
 // Function to export SVG to file
 function exportSVG() {
