@@ -322,7 +322,7 @@ function init() {
     cardHeight,
     "imgs/then-sfns.svg",
     "",
-    "Awareness of Time"
+    "Awareness of Temporal Relationships"
   );
 
   // Connect snapshots to cards
@@ -489,8 +489,8 @@ function init() {
 
   wholeScreen
     .append("text")
-    .attr("x", phaseChangeX + x(0.01))
-    .attr("y", y(0.01))
+    .attr("x", phaseChangeX + 8)
+    .attr("y", 8)
     .attr("font-size", "18px")
     .attr("text-anchor", "start")
     .attr("dominant-baseline", "hanging")
@@ -501,8 +501,8 @@ function init() {
 
   wholeScreen
     .append("text")
-    .attr("x", phaseChangeX - x(0.01))
-    .attr("y", y(0.01))
+    .attr("x", phaseChangeX - 8)
+    .attr("y", 8)
     .attr("font-size", "18px")
     .attr("text-anchor", "end")
     .attr("dominant-baseline", "hanging")
