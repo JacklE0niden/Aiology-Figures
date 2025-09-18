@@ -89,7 +89,8 @@ function createTransformers() {
     .attr("font-weight", "bold");
 
   inputText.append("tspan").text("Input: The fox ");
-  inputText.append("tspan")
+  inputText
+    .append("tspan")
     .text("jumps")
     .attr("fill", globalColors.deepBlue)
     .style("text-decoration", "underline")
@@ -135,7 +136,7 @@ function createTransformers() {
     // snapshot-${idx} annnotation
     layer1
       .append("text")
-      .attr("x", blockX[i] + blockWidth - 9)
+      .attr("x", blockX[i] + blockWidth - 18)
       .attr("y", by + blockHeight - 9)
       .attr("text-anchor", "end")
       .attr("font-size", "18px")
@@ -399,6 +400,45 @@ function drawFeatureCard(
   return group;
 }
 
+function drawBarPlot(
+  plotArea,
+  x,
+  y,
+  width,
+  height,
+  data,
+  title,
+  color = globalColors.blue
+) {
+  const group = plotArea
+    .append("g")
+    .attr("class", "bar-plot")
+    .attr("transform", `translate(${x}, ${y})`);
+
+  const plotAreaHeight = height;
+  const plotAreaY = 0;
+  const barWidth = width / data.length;
+  const maxValue = Math.max(...data);
+
+  // Draw bars
+  data.forEach((value, i) => {
+    const barHeight = (value / maxValue) * plotAreaHeight;
+    const barX = i * barWidth;
+    const barY = plotAreaY + plotAreaHeight - barHeight;
+
+    group
+      .append("rect")
+      .attr("x", barX)
+      .attr("y", barY)
+      .attr("width", barWidth)
+      .attr("height", barHeight)
+      .attr("fill", color)
+      .attr("opacity", 0.8);
+  });
+
+  return group;
+}
+
 function createCrosscoder() {
   const { x, y } = coordinates(WIDTH, HEIGHT, (startX = 0.4 * WIDTH));
   function X(distance) {
@@ -408,8 +448,8 @@ function createCrosscoder() {
   const cardHeight = y(0.24);
 
   const cardPositions = [
-    { x: x(0.04), y: y(0.66) },
-    { x: x(0.34), y: y(0.66) },
+    { x: x(0.04), y: y(0.62) },
+    { x: x(0.34), y: y(0.62) },
   ];
 
   featureCard1 = drawFeatureCard(
@@ -529,16 +569,71 @@ function createCrosscoder() {
   //   .attr("fill", globalColors.darkGrey)
   //   .text("Feature");
 
-  layer1
-    .append("text")
-    .attr("x", x(0.5))
-    .attr("y", y(0.2))
-    .attr("text-anchor", "middle")
-    .attr("font-size", "20px")
-    .attr("font-weight", "bold")
-    .attr("dominant-baseline", "middle")
-    .attr("fill", globalColors.darkGrey)
-    .text("add decoder norms here.");
+  // Bar plots for decoder norms
+  const barPlotWidth = cardWidth;
+  const barPlotHeight = y(0.16);
+  const barPlotY = y(0.28);
+
+  // Sample data for decoder norms (32 features)
+  const jumpDecoderNorms = [
+    0.8, 1.2, 1.5, 1.3, 0.9, 0.7, 1.1, 0.5, 1.4, 0.6, 1.0, 0.8, 1.3, 0.9, 1.6,
+    0.4, 1.2, 0.7, 1.1, 0.8, 1.5, 0.6, 0.9, 1.4, 0.5, 1.3, 0.8, 1.0, 0.7, 1.2,
+    0.9, 1.1,
+  ];
+  const verbDecoderNorms = [
+    0.6, 0.9, 1.1, 1.4, 1.6, 1.2, 0.8, 1.0, 0.5, 1.3, 0.7, 1.1, 0.9, 1.5, 0.4,
+    1.2, 0.8, 1.4, 0.6, 1.0, 0.9, 1.3, 0.7, 1.1, 1.5, 0.5, 1.2, 0.8, 1.4, 0.6,
+    1.0, 0.9,
+  ];
+
+  // Bar plot for "Jump" feature
+  drawBarPlot(
+    layer1,
+    cardPositions[0].x,
+    barPlotY,
+    barPlotWidth,
+    barPlotHeight,
+    jumpDecoderNorms,
+    '"Jump" Decoder Norms',
+    globalColors.blue
+  );
+
+  // Bar plot for "Singular Verb" feature
+  drawBarPlot(
+    layer1,
+    cardPositions[1].x,
+    barPlotY,
+    barPlotWidth,
+    barPlotHeight,
+    verbDecoderNorms,
+    "Singular Verb Decoder Norms",
+    globalColors.orange
+  );
+
+  // Connect feature circles to bar plots
+  activatedFeatures.forEach((circleIndex, idx) => {
+    const circleX =
+      featureBoxX + ((circleIndex + 1) / (numCircles + 1)) * featureBoxWidth;
+    const circleY = featureBoxY + featureBoxHeight / 2;
+
+    // Calculate connection point on bar plot (bottom center)
+    const barPlotX = cardPositions[idx].x + barPlotWidth / 2;
+    const barPlotBottomY = barPlotY + barPlotHeight;
+
+    // Draw connection line
+    line(
+      layer1,
+      { x: circleX, y: circleY },
+      { x: barPlotX, y: barPlotBottomY },
+      {
+        stroke: idx === 0 ? globalColors.blue : globalColors.orange,
+        strokeWidth: 2,
+        dasharray: "4,3",
+        opacity: 0.8,
+        class: `feature-to-barplot-connection-${circleIndex}`,
+      }
+    );
+  });
 
   layer1
     .append("text")
