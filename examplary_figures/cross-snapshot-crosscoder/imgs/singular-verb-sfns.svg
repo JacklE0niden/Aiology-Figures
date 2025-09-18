@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="200" height="105.60000000000002" viewBox="190 0 200 105.60000000000002" xmlns="http://www.w3.org/2000/svg">
+<svg width="200" height="63.20000000000001" viewBox="190 0 200 63.20000000000001" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <style>
       .text-element {
@@ -11,7 +11,7 @@
       }
     </style>
     <clipPath id="visibleArea">
-      <rect x="190" y="0" width="200" height="105.60000000000002"/>
+      <rect x="190" y="0" width="200" height="63.20000000000001"/>
     </clipPath>
   </defs>
   <g clip-path="url(#visibleArea)">
@@ -29,15 +29,5 @@
     <rect x="276.703125" y="44.00000000000001" width="47" height="19.2" fill="#ffa726" stroke="none"/>
     <text x="276.703125" y="58.400000000000006" class="text-element"> works</text>
     <text x="323.703125" y="58.400000000000006" class="text-element"> a lot with undergraduate students</text>
-    <text x="30" y="79.60000000000001" class="text-element">beacon of democracy, Blumenthal</text>
-    <rect x="276.4296875" y="65.2" width="66.3203125" height="19.2" fill="#ffa726" stroke="none"/>
-    <text x="276.4296875" y="79.60000000000001" class="text-element"> punches</text>
-    <text x="342.75" y="79.60000000000001" class="text-element"> a hole through it</text>
-    <text x="163" y="100.80000000000001" class="text-element">Steve Fennessy</text>
-    <rect x="276.65625" y="86.4" width="55.5234375" height="19.2" fill="#ffa726" stroke="none"/>
-    <text x="276.65625" y="100.80000000000001" class="text-element"> checks</text>
-    <rect x="332.1796875" y="86.4" width="16.8515625" height="19.2" fill="#fff5e6" stroke="none"/>
-    <text x="332.1796875" y="100.80000000000001" class="text-element"> in</text>
-    <text x="349.03125" y="100.80000000000001" class="text-element"> at CityScape on the latest</text>
   </g>
 </svg>

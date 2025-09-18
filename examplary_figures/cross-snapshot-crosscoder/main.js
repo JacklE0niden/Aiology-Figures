@@ -321,7 +321,7 @@ function drawFeatureCard(
     .attr("stroke-width", 1);
 
   // Top banner area with blue fill
-  const headerHeight = 0.22 * height;
+  const headerHeight = 0.29 * height;
   const headerPath = [
     `M 0 ${RADIUS}`,
     `Q 0 0 ${RADIUS} 0`,
@@ -415,8 +415,19 @@ function drawBarPlot(
     .attr("class", "bar-plot")
     .attr("transform", `translate(${x}, ${y})`);
 
-  const plotAreaHeight = height;
-  const plotAreaY = 0;
+  // Title
+  group
+    .append("text")
+    .attr("x", width / 2)
+    .attr("y", 12)
+    .attr("text-anchor", "middle")
+    .attr("font-size", "15px")
+    .attr("font-weight", "bold")
+    .attr("fill", globalColors.darkGrey)
+    .text(title);
+
+  const plotAreaHeight = height - 26;
+  const plotAreaY = 26;
   const barWidth = width / data.length;
   const maxValue = Math.max(...data);
 
@@ -445,11 +456,11 @@ function createCrosscoder() {
     return x(distance) - x(0);
   }
   const cardWidth = X(0.24);
-  const cardHeight = y(0.24);
+  const cardHeight = y(0.17);
 
   const cardPositions = [
-    { x: x(0.04), y: y(0.62) },
-    { x: x(0.34), y: y(0.62) },
+    { x: x(0.04), y: y(0.6) },
+    { x: x(0.34), y: y(0.6) },
   ];
 
   featureCard1 = drawFeatureCard(
@@ -475,7 +486,7 @@ function createCrosscoder() {
   const featureBoxWidth = X(0.5);
   const featureBoxHeight = y(0.1);
   const featureBoxX = x(0.06);
-  const featureBoxY = y(0.48);
+  const featureBoxY = y(0.46);
   const featureBox = layer1
     .append("rect")
     .attr("x", featureBoxX)
@@ -571,19 +582,34 @@ function createCrosscoder() {
 
   // Bar plots for decoder norms
   const barPlotWidth = cardWidth;
-  const barPlotHeight = y(0.16);
-  const barPlotY = y(0.28);
-
+  const barPlotHeight = y(0.22);
+  const barPlotY = y(0.2);
   // Sample data for decoder norms (32 features)
   const jumpDecoderNorms = [
-    0.8, 1.2, 1.5, 1.3, 0.9, 0.7, 1.1, 0.5, 1.4, 0.6, 1.0, 0.8, 1.3, 0.9, 1.6,
-    0.4, 1.2, 0.7, 1.1, 0.8, 1.5, 0.6, 0.9, 1.4, 0.5, 1.3, 0.8, 1.0, 0.7, 1.2,
-    0.9, 1.1,
+    0.665037989616394, 0.6650171875953674, 0.6644179821014404,
+    0.6413107514381409, 0.5214952230453491, 0.3520909249782562,
+    0.44962722063064575, 0.523472249507904, 0.41439732909202576,
+    0.3357076048851013, 0.3698536157608032, 0.41668403148651123,
+    0.4112572968006134, 0.3963163495063782, 0.39456233382225037,
+    0.38102906942367554, 0.36959555745124817, 0.346207857131958,
+    0.3371294140815735, 0.33691999316215515, 0.3133523464202881,
+    0.2903047800064087, 0.27931708097457886, 0.26649218797683716,
+    0.2528325319290161, 0.24281810224056244, 0.23307645320892334,
+    0.22259970009326935, 0.2163386046886444, 0.21030667424201965,
+    0.20976245403289795, 0.2091454714536667,
   ];
   const verbDecoderNorms = [
-    0.6, 0.9, 1.1, 1.4, 1.6, 1.2, 0.8, 1.0, 0.5, 1.3, 0.7, 1.1, 0.9, 1.5, 0.4,
-    1.2, 0.8, 1.4, 0.6, 1.0, 0.9, 1.3, 0.7, 1.1, 1.5, 0.5, 1.2, 0.8, 1.4, 0.6,
-    1.0, 0.9,
+    0.061002038419246674, 0.06099666655063629, 0.06096881255507469,
+    0.06060314550995827, 0.05899805948138237, 0.05685693770647049,
+    0.05851197987794876, 0.06047116965055466, 0.06294085085391998,
+    0.19309577345848083, 0.5010102391242981, 0.6544694900512695,
+    0.616233766078949, 0.5717242360115051, 0.5336821675300598,
+    0.5116018056869507, 0.4808093011379242, 0.4526805877685547,
+    0.4406057894229889, 0.41527459025382996, 0.37712225317955017,
+    0.35173743963241577, 0.3332768380641937, 0.3072432279586792,
+    0.2833787500858307, 0.2718537151813507, 0.2637024521827698,
+    0.24700422585010529, 0.2398947775363922, 0.23560287058353424,
+    0.23291127383708954, 0.23125435411930084,
   ];
 
   // Bar plot for "Jump" feature
@@ -594,7 +620,7 @@ function createCrosscoder() {
     barPlotWidth,
     barPlotHeight,
     jumpDecoderNorms,
-    '"Jump" Decoder Norms',
+    "Form at initialization",
     globalColors.blue
   );
 
@@ -606,7 +632,7 @@ function createCrosscoder() {
     barPlotWidth,
     barPlotHeight,
     verbDecoderNorms,
-    "Singular Verb Decoder Norms",
+    "Emerge at mid-training",
     globalColors.orange
   );
 
@@ -637,14 +663,51 @@ function createCrosscoder() {
 
   layer1
     .append("text")
-    .attr("x", x(0.05))
-    .attr("y", y(0.97))
+    .attr("x", x(0.04))
+    .attr("y", y(0.03))
+    .attr("text-anchor", "start")
+    .attr("font-size", "20px")
+    .attr("font-weight", "bold")
+    .attr("dominant-baseline", "middle")
+    .attr("fill", globalColors.textTitle)
+    .text("Decoder Norms");
+
+  const wrap1 = d3.textwrap().bounds({ height: y(1), width: X(0.54) });
+  layer1
+    .append("text")
+    .attr("x", x(0.04))
+    .attr("y", y(0.09))
+    .attr("text-anchor", "start")
+    .attr("font-size", "18px")
+    .attr("dominant-baseline", "middle")
+    .attr("fill", globalColors.textGrey)
+    .text(
+      "Crosscoder decoder norms reflect the evolution of features throughout pre-training."
+    )
+    .call(wrap1);
+
+  layer1
+    .append("text")
+    .attr("x", x(0.04))
+    .attr("y", y(0.87))
     .attr("text-anchor", "start")
     .attr("font-size", "20px")
     .attr("font-weight", "bold")
     .attr("dominant-baseline", "middle")
     .attr("fill", globalColors.textTitle)
     .text("Interpretation");
+
+  const wrap2 = d3.textwrap().bounds({ height: y(1), width: X(0.54) });
+  layer1
+    .append("text")
+    .attr("x", x(0.04))
+    .attr("y", y(0.93))
+    .attr("text-anchor", "start")
+    .attr("font-size", "18px")
+    .attr("dominant-baseline", "middle")
+    .attr("fill", globalColors.textGrey)
+    .text("Features are interpreted by their top activations.")
+    .call(wrap2);
 }
 
 function init() {
