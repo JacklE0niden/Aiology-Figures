@@ -78,7 +78,7 @@ function createTransformers() {
     .attr("stroke-width", 2)
     .attr("rx", 5);
 
-  layer1
+  const inputText = layer1
     .append("text")
     .attr("x", x(0.5))
     .attr("y", y(0.9))
@@ -86,8 +86,15 @@ function createTransformers() {
     .attr("font-size", "20px")
     .attr("dominant-baseline", "middle")
     .attr("fill", globalColors.darkGrey)
-    .attr("font-weight", "bold")
-    .text("Input: The fox jumps over the lazy dog");
+    .attr("font-weight", "bold");
+
+  inputText.append("tspan").text("Input: The fox ");
+  inputText.append("tspan")
+    .text("jumps")
+    .attr("fill", globalColors.deepBlue)
+    .style("text-decoration", "underline")
+    .style("text-decoration-color", globalColors.blue);
+  inputText.append("tspan").text(" over the lazy dog");
 
   const blockWidth = x(0.3);
   const blockStart = x(0.05);
