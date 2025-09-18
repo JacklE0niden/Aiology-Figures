@@ -6,67 +6,45 @@ const WIDTH = 1200;
 const HEIGHT = 480;
 
 // Create SVG and a relative container spanning the drawable area
-const svg = d3.select('#visualization')
-  .append('svg')
-  .attr('width', WIDTH)
-  .attr('height', HEIGHT);
+const svg = d3
+  .select("#visualization")
+  .append("svg")
+  .attr("width", WIDTH)
+  .attr("height", HEIGHT);
 
-const wholeScreen = svg.append('g').attr('transform', 'translate(0,0)');
-
-// Helper function to create feature box
-function createFeatureBox(rel, x, y, width, height) {
-  const featureGroup = rel.append('g').attr('transform', `translate(${x},${y})`);
-  
-  // Box
-  featureGroup.append('rect')
-    .attr('width', width)
-    .attr('height', height)
-    .attr('fill', colors.feature)
-    .attr('stroke', globalColors.deepBlue)
-    .attr('stroke-width', 2)
-    .attr('rx', 5);
-  
-  // Feature circles
-  for (let i = 0; i < 6; i++) {
-    featureGroup.append('circle')
-      .attr('cx', (i + 1) / 7 * width)
-      .attr('cy', height / 2)
-      .attr('r', 0.23 * height)
-      .attr('fill', globalColors.lightGrey)
-      .attr('stroke', globalColors.darkGrey)
-      .attr('stroke-width', 1.5)
-      .attr('class', `feature-circle-${i}`);
-  }
-  
-  return featureGroup;
-}
+const layer1 = svg.append("g").attr("transform", "translate(0,0)");
+const layer2 = svg.append("g").attr("transform", "translate(0,0)");
 
 function createTransformers() {
   const { x, y } = coordinates(0.4 * WIDTH, HEIGHT);
 
-  wholeScreen.append('text')
-    .attr('x', x(0.05))
-    .attr('y', y(0.03))
-    .attr('text-anchor', 'start')
-    .attr('font-size', '20px')
-    .attr('dominant-baseline', 'middle')
-    .attr('fill', globalColors.textTitle)
-    .attr('font-weight', 'bold')
-    .text('Collecting Activations');
-  
-  var wrap = d3.textwrap().bounds({height: y(0.1), width: x(0.9)})
-  wholeScreen.append('text')
-    .attr('x', x(0.05))
-    .attr('y', y(0.09))
-    .attr('text-anchor', 'start')
-    .attr('font-size', '18px')
-    .attr('dominant-baseline', 'middle')
-    .attr('fill', globalColors.textGrey)
-    .text('The Crosscoder is trained to simultaneously decompose the activations - at a given position and a given input - of multiple pre-training snapshots.')
+  layer1
+    .append("text")
+    .attr("x", x(0.05))
+    .attr("y", y(0.03))
+    .attr("text-anchor", "start")
+    .attr("font-size", "20px")
+    .attr("dominant-baseline", "middle")
+    .attr("fill", globalColors.textTitle)
+    .attr("font-weight", "bold")
+    .text("Collecting Activations");
+
+  var wrap = d3.textwrap().bounds({ height: y(0.1), width: x(0.9) });
+  layer1
+    .append("text")
+    .attr("x", x(0.05))
+    .attr("y", y(0.09))
+    .attr("text-anchor", "start")
+    .attr("font-size", "18px")
+    .attr("dominant-baseline", "middle")
+    .attr("fill", globalColors.textGrey)
+    .text(
+      "The Crosscoder is trained to simultaneously decompose the activations - at a given position and a given input - of multiple pre-training snapshots."
+    )
     .call(wrap);
 
   line(
-    wholeScreen,
+    layer1,
     { x: x(0.05), y: y(0.23) },
     { x: x(0.95), y: y(0.23) },
     {
@@ -74,186 +52,193 @@ function createTransformers() {
       strokeWidth: 2,
       arrowEnd: true,
       arrowSize: 10,
-      class: 'cross-snapshot-crosscoder',
+      class: "cross-snapshot-crosscoder",
     }
-  )
-  wholeScreen.append('text')
-    .attr('x', x(0.93))
-    .attr('y', y(0.25))
-    .attr('text-anchor', 'end')
-    .attr('font-size', '18px')
-    .attr('dominant-baseline', 'hanging')
-    .attr('fill', globalColors.darkGrey)
-    .attr('font-weight', '20px')
-    .text('Training Progress');
-  
-  // Input box
-  const inputBox = wholeScreen.append('rect')
-    .attr('x', x(0.1))
-    .attr('y', y(0.86))
-    .attr('width', x(0.8))
-    .attr('height', y(0.08))
-    .attr('fill', 'none')
-    .attr('stroke', globalColors.darkGrey)
-    .attr('stroke-width', 2)
-    .attr('rx', 5);
+  );
+  layer1
+    .append("text")
+    .attr("x", x(0.93))
+    .attr("y", y(0.25))
+    .attr("text-anchor", "end")
+    .attr("font-size", "18px")
+    .attr("dominant-baseline", "hanging")
+    .attr("fill", globalColors.darkGrey)
+    .attr("font-weight", "20px")
+    .text("Training Progress");
 
-  wholeScreen.append('text')
-    .attr('x', x(0.5))
-    .attr('y', y(0.9))
-    .attr('text-anchor', 'middle')
-    .attr('font-size', '20px')
-    .attr('dominant-baseline', 'middle')
-    .attr('fill', globalColors.darkGrey)
-    .attr('font-weight', 'bold')
-    .text('Input: The fox jumps over the lazy dog');
-  
+  // Input box
+  const inputBox = layer1
+    .append("rect")
+    .attr("x", x(0.1))
+    .attr("y", y(0.86))
+    .attr("width", x(0.8))
+    .attr("height", y(0.08))
+    .attr("fill", "none")
+    .attr("stroke", globalColors.darkGrey)
+    .attr("stroke-width", 2)
+    .attr("rx", 5);
+
+  layer1
+    .append("text")
+    .attr("x", x(0.5))
+    .attr("y", y(0.9))
+    .attr("text-anchor", "middle")
+    .attr("font-size", "20px")
+    .attr("dominant-baseline", "middle")
+    .attr("fill", globalColors.darkGrey)
+    .attr("font-weight", "bold")
+    .text("Input: The fox jumps over the lazy dog");
+
   const blockWidth = x(0.3);
   const blockStart = x(0.05);
   const blockHeight = y(0.42);
   const blockEnd = x(1) - blockStart;
-  const numBlocks = 6
+  const numBlocks = 6;
   const blockGap = (blockEnd - blockStart - blockWidth) / (numBlocks - 1);
-  const blockX = Array.from({ length: numBlocks }, (_, i) =>
-    blockStart + blockGap * (numBlocks - i - 1)
+  const blockX = Array.from(
+    { length: numBlocks },
+    (_, i) => blockStart + blockGap * (numBlocks - i - 1)
   );
-  const blockY = y(0.32)
+  const blockY = y(0.32);
   const colorScale = getColorScale(
-    startHex=globalColors.lightBlue,
-    endHex=globalColors.lightGrey,
-    numTicks=numBlocks
-  )
+    (startHex = globalColors.lightBlue),
+    (endHex = globalColors.lightGrey),
+    (numTicks = numBlocks)
+  );
   const colorScale1 = getColorScale(
-    startHex=globalColors.lightOrange,
-    endHex=globalColors.lightGrey,
-    numTicks=numBlocks
-  )
+    (startHex = globalColors.lightOrange),
+    (endHex = globalColors.lightGrey),
+    (numTicks = numBlocks)
+  );
   for (let i = 0; i < numBlocks; i++) {
-    let by = blockY + i * 5
+    let by = blockY + i * 5;
     // Transformer block
-    wholeScreen.append('rect')
-      .attr('class', `snapshot-${i}`)
-      .attr('x', blockX[i])
-      .attr('y', by)
-      .attr('width', blockWidth)
-      .attr('height', blockHeight)
-      .attr('fill', colorScale[i])
-      .attr('stroke', globalColors.darkGrey)
-      .attr('stroke-width', 1.2)
-      .attr('rx', 5);
-    
+    layer1
+      .append("rect")
+      .attr("class", `snapshot-${i}`)
+      .attr("x", blockX[i])
+      .attr("y", by)
+      .attr("width", blockWidth)
+      .attr("height", blockHeight)
+      .attr("fill", colorScale[i])
+      .attr("stroke", globalColors.darkGrey)
+      .attr("stroke-width", 1.2)
+      .attr("rx", 5);
+
     // snapshot-${idx} annnotation
-    wholeScreen.append('text')
-      .attr('x', blockX[i] + blockWidth - 9)
-      .attr('y', by + blockHeight - 9)
-      .attr('text-anchor', 'end')
-      .attr('font-size', '18px')
-      .attr('font-weight', 'bold')
-      .attr('dominant-baseline', 'auto')
-      .attr('fill', globalColors.darkGrey)
-      .attr('opacity', 0.8)
+    layer1
+      .append("text")
+      .attr("x", blockX[i] + blockWidth - 9)
+      .attr("y", by + blockHeight - 9)
+      .attr("text-anchor", "end")
+      .attr("font-size", "18px")
+      .attr("font-weight", "bold")
+      .attr("dominant-baseline", "auto")
+      .attr("fill", globalColors.darkGrey)
+      .attr("opacity", 0.8)
       .text(`Snapshot ${numBlocks - i - 1}`);
 
-    const middleLine = blockX[i] + blockWidth / 2
-    var transformerBlockWidth = 0.8 * blockWidth
-    var transformerBlockHeight = 0.2 * blockHeight
-    var transformerBlockY = by + blockHeight * 0.7
+    const middleLine = blockX[i] + blockWidth / 2;
+    var transformerBlockWidth = 0.8 * blockWidth;
+    var transformerBlockHeight = 0.2 * blockHeight;
+    var transformerBlockY = by + blockHeight * 0.7;
 
-    const transformerBlock = wholeScreen.append('rect')
-      .attr('x', middleLine - transformerBlockWidth / 2)
-      .attr('y', transformerBlockY - transformerBlockHeight / 2)
-      .attr('width', transformerBlockWidth)
-      .attr('height', transformerBlockHeight)
-      .attr('fill', 'none')
-      .attr('stroke', globalColors.darkGrey)
-      .attr('stroke-width', 1.2)
-      .attr('rx', 5);
-    
+    const transformerBlock = layer1
+      .append("rect")
+      .attr("x", middleLine - transformerBlockWidth / 2)
+      .attr("y", transformerBlockY - transformerBlockHeight / 2)
+      .attr("width", transformerBlockWidth)
+      .attr("height", transformerBlockHeight)
+      .attr("fill", "none")
+      .attr("stroke", globalColors.darkGrey)
+      .attr("stroke-width", 1.2)
+      .attr("rx", 5);
+
     const blockCenter = getCenter(transformerBlock);
-    wholeScreen.append('text')
-      .attr('x', blockCenter.x)
-      .attr('y', blockCenter.y)
-      .attr('text-anchor', 'middle')
-      .attr('font-size', '14px')
-      .attr('font-weight', 'bold')
-      .attr('dominant-baseline', 'middle')
-      .attr('fill', globalColors.darkGrey)
-      .attr('opacity', 0.8)
+    layer1
+      .append("text")
+      .attr("x", blockCenter.x)
+      .attr("y", blockCenter.y)
+      .attr("text-anchor", "middle")
+      .attr("font-size", "14px")
+      .attr("font-weight", "bold")
+      .attr("dominant-baseline", "middle")
+      .attr("fill", globalColors.darkGrey)
+      .attr("opacity", 0.8)
       .text(`Layer i`);
-    
-    const neuronBlockWidth = 0.6 * blockWidth
-    const neuronBlockHeight = 0.15 * blockHeight
-    const neuronBlockY = by + blockHeight * 0.45
 
-    const neuronBlock = wholeScreen.append('rect')
-      .attr('class', `neuron-block-${i}`)
-      .attr('x', blockCenter.x - neuronBlockWidth / 2)
-      .attr('y', neuronBlockY - neuronBlockHeight / 2)
-      .attr('width', neuronBlockWidth)
-      .attr('height', neuronBlockHeight)
-      .attr('fill', colorScale1[i])
-      .attr('stroke', globalColors.darkGrey)
-      .attr('stroke-width', 2)
-      .attr('rx', 5);
-    
+    const neuronBlockWidth = 0.6 * blockWidth;
+    const neuronBlockHeight = 0.15 * blockHeight;
+    const neuronBlockY = by + blockHeight * 0.45;
+
+    const neuronBlock = layer1
+      .append("rect")
+      .attr("class", `neuron-block-${i}`)
+      .attr("x", blockCenter.x - neuronBlockWidth / 2)
+      .attr("y", neuronBlockY - neuronBlockHeight / 2)
+      .attr("width", neuronBlockWidth)
+      .attr("height", neuronBlockHeight)
+      .attr("fill", colorScale1[i])
+      .attr("stroke", globalColors.darkGrey)
+      .attr("stroke-width", 2)
+      .attr("rx", 5);
+
     const neuronSize = x(0.03);
     const neuronBlockCenter = getCenter(neuronBlock);
 
     for (let j = 0; j < 4; j++) {
-      const neuronCenter = add(
-        neuronBlockCenter,
-        { x: (j - 1.5) * 0.23 * neuronBlockWidth }
-      )
-      wholeScreen.append('rect')
-        .attr('x', neuronCenter.x - neuronSize / 2)
-        .attr('y', neuronBlockY - neuronSize / 2)
-        .attr('width', neuronSize)
-        .attr('height', neuronSize)
-        .attr('fill', colorScale1[i])
-        .attr('stroke', globalColors.darkGrey)
-        .attr('stroke-width', 2)
-        .attr('rx', 3);
+      const neuronCenter = add(neuronBlockCenter, {
+        x: (j - 1.5) * 0.23 * neuronBlockWidth,
+      });
+      layer1
+        .append("rect")
+        .attr("x", neuronCenter.x - neuronSize / 2)
+        .attr("y", neuronBlockY - neuronSize / 2)
+        .attr("width", neuronSize)
+        .attr("height", neuronSize)
+        .attr("fill", colorScale1[i])
+        .attr("stroke", globalColors.darkGrey)
+        .attr("stroke-width", 2)
+        .attr("rx", 3);
     }
-    
-    transformerBlockWidth = 0.8 * blockWidth
-    transformerBlockHeight = 0.2 * blockHeight
-    transformerBlockY = by + blockHeight * 0.2
 
-    const transformerBlock1 = wholeScreen.append('rect')
-    .attr('x', middleLine - transformerBlockWidth / 2)
-    .attr('y', transformerBlockY - transformerBlockHeight / 2)
-    .attr('width', transformerBlockWidth)
-    .attr('height', transformerBlockHeight)
-    .attr('fill', 'none')
-    .attr('stroke', globalColors.darkGrey)
-    .attr('stroke-width', 1.4)
-    .attr('rx', 5);
-  
-  const blockCenter1 = getCenter(transformerBlock1);
-  wholeScreen.append('text')
-    .attr('x', blockCenter1.x)
-    .attr('y', blockCenter1.y)
-    .attr('text-anchor', 'middle')
-    .attr('font-size', '14px')
-    .attr('font-weight', 'bold')
-    .attr('dominant-baseline', 'middle')
-    .attr('fill', globalColors.darkGrey)
-    .attr('opacity', 0.8)
-    .text(`Layer i+1`);
-    
-  let dest = getBottom(wholeScreen.select(`.snapshot-${i}`).nodes()[0]);
-  if (i < numBlocks - 1) {
-    dest = add(dest, { x: blockWidth / 4 });
-  }
-  const src = getTop(inputBox);
-  line(
-    wholeScreen,
-    src,
-    dest,
-    {
+    transformerBlockWidth = 0.8 * blockWidth;
+    transformerBlockHeight = 0.2 * blockHeight;
+    transformerBlockY = by + blockHeight * 0.2;
+
+    const transformerBlock1 = layer1
+      .append("rect")
+      .attr("x", middleLine - transformerBlockWidth / 2)
+      .attr("y", transformerBlockY - transformerBlockHeight / 2)
+      .attr("width", transformerBlockWidth)
+      .attr("height", transformerBlockHeight)
+      .attr("fill", "none")
+      .attr("stroke", globalColors.darkGrey)
+      .attr("stroke-width", 1.4)
+      .attr("rx", 5);
+
+    const blockCenter1 = getCenter(transformerBlock1);
+    layer1
+      .append("text")
+      .attr("x", blockCenter1.x)
+      .attr("y", blockCenter1.y)
+      .attr("text-anchor", "middle")
+      .attr("font-size", "14px")
+      .attr("font-weight", "bold")
+      .attr("dominant-baseline", "middle")
+      .attr("fill", globalColors.darkGrey)
+      .attr("opacity", 0.8)
+      .text(`Layer i+1`);
+
+    let dest = getBottom(layer1.select(`.snapshot-${i}`).nodes()[0]);
+    if (i < numBlocks - 1) {
+      dest = add(dest, { x: blockWidth / 4 });
+    }
+    const src = getTop(inputBox);
+    line(layer1, src, dest, {
       stroke: globalColors.darkGrey,
       strokeWidth: 2,
-      class: 'snapshot-connection',
+      class: "snapshot-connection",
       middlePoints: [
         { x: src.x, y: src.y - 13 },
         { x: dest.x, y: src.y - 13 },
@@ -261,59 +246,42 @@ function createTransformers() {
       curveBeta: 10,
       arrowEnd: true,
       arrowSize: 10,
-    }
-  )
+    });
 
-  line(
-    wholeScreen,
-    getBottom(transformerBlock),
-    add(
+    line(
+      layer1,
       getBottom(transformerBlock),
-      { y: y(0.04) }
-    ),
-    {
-      stroke: globalColors.darkGrey,
-      strokeWidth: 1.5,
-      dasharray: '6,4',
-    }
-  )
+      add(getBottom(transformerBlock), { y: y(0.04) }),
+      {
+        stroke: globalColors.darkGrey,
+        strokeWidth: 1.5,
+        dasharray: "6,4",
+      }
+    );
 
-  line(
-    wholeScreen,
-    getTop(transformerBlock1),
-    add(
+    line(
+      layer1,
       getTop(transformerBlock1),
-      { y: -y(0.03) }
-    ),
-    {
+      add(getTop(transformerBlock1), { y: -y(0.03) }),
+      {
+        stroke: globalColors.darkGrey,
+        strokeWidth: 1.5,
+        dasharray: "6,4",
+      }
+    );
+
+    line(layer1, getTop(transformerBlock), getBottom(neuronBlock), {
       stroke: globalColors.darkGrey,
       strokeWidth: 1.5,
-      dasharray: '6,4',
-    }
-  )
+    });
 
-  line(
-    wholeScreen,
-    getTop(transformerBlock),
-    getBottom(neuronBlock),
-    {
+    line(layer1, getTop(neuronBlock), getBottom(transformerBlock1), {
       stroke: globalColors.darkGrey,
       strokeWidth: 1.5,
-    }
-  )
-
-  line(
-    wholeScreen,
-    getTop(neuronBlock),
-    getBottom(transformerBlock1),
-    {
-      stroke: globalColors.darkGrey,
-      strokeWidth: 1.5,
-    }
-  )
-
+    });
   }
 }
+
 function drawFeatureCard(
   plotArea,
   x,
@@ -364,7 +332,7 @@ function drawFeatureCard(
     .attr("fill", globalColors.white)
     .attr("dominant-baseline", "middle")
     .attr("font-size", `${0.6 * headerHeight}px`)
-    .attr('font-weight', 'bold')
+    .attr("font-weight", "bold")
     .attr("text-anchor", "start")
     .text(description || "");
 
@@ -425,116 +393,156 @@ function drawFeatureCard(
 }
 
 function createCrosscoder() {
-  const { x, y } = coordinates(WIDTH, HEIGHT, startX = 0.4 * WIDTH);
-  function X(distance) { return x(distance) - x(0) }
-  const cardWidth = X(0.4);
+  const { x, y } = coordinates(WIDTH, HEIGHT, (startX = 0.4 * WIDTH));
+  function X(distance) {
+    return x(distance) - x(0);
+  }
+  const cardWidth = X(0.24);
   const cardHeight = y(0.24);
-  drawFeatureCard(
-    wholeScreen,
-    x(0.05),
-    y(0.66),
+
+  const cardPositions = [
+    { x: x(0.04), y: y(0.66) },
+    { x: x(0.34), y: y(0.66) },
+  ];
+
+  featureCard1 = drawFeatureCard(
+    layer1,
+    cardPositions[0].x,
+    cardPositions[0].y,
     cardWidth,
     cardHeight,
-    "imgs/top-act-placeholder.png",
-    'Single-token Feature'
-  )
+    "imgs/jump-sfns.svg",
+    '"Jump" Feature'
+  );
 
-  drawFeatureCard(
-    wholeScreen,
-    x(0.55),
-    y(0.66),
+  featureCard2 = drawFeatureCard(
+    layer1,
+    cardPositions[1].x,
+    cardPositions[1].y,
     cardWidth,
     cardHeight,
-    "imgs/top-act-placeholder.png",
-    'Single-token Feature'
-  )
+    "imgs/singular-verb-sfns.svg",
+    "Singular Verb"
+  );
 
-  const featureBoxWidth = X(0.6);
-  const featureBoxHeight = y(0.12);
-  const featureBox = wholeScreen.append('rect')
-    .attr('x', x(0.14))
-    .attr('y', y(0.44))
-    .attr('width', featureBoxWidth)
-    .attr('height', featureBoxHeight)
-    .attr('fill', globalColors.lightBlue)
-    .attr('stroke', globalColors.deepBlue)
-    .attr('stroke-width', 2)
-    .attr('rx', 5);
-  
+  const featureBoxWidth = X(0.5);
+  const featureBoxHeight = y(0.1);
+  const featureBoxX = x(0.06);
+  const featureBoxY = y(0.48);
+  const featureBox = layer1
+    .append("rect")
+    .attr("x", featureBoxX)
+    .attr("y", featureBoxY)
+    .attr("width", featureBoxWidth)
+    .attr("height", featureBoxHeight)
+    .attr("fill", globalColors.lightBlue)
+    .attr("stroke", globalColors.deepBlue)
+    .attr("stroke-width", 2)
+    .attr("rx", 5);
+
   // Feature circles
   const numCircles = 7;
+  const activatedFeatures = [2, 5];
   for (let i = 0; i < numCircles; i++) {
-    wholeScreen.append('circle')
-      .attr('cx', x(0.14) + (i + 1) / (numCircles + 1) * featureBoxWidth)
-      .attr('cy', y(0.44) + featureBoxHeight / 2)
-      .attr('r', 0.3 * featureBoxHeight)
-      .attr('fill', i % 3 === 2 ? globalColors.blue : globalColors.lightGrey)
-      .attr('stroke', i % 3 === 2 ? globalColors.deepBlue : globalColors.darkGrey)
-      .attr('stroke-width', 2)
-      .attr('class', `feature-circle-${i}`);
+    layer2
+      .append("circle")
+      .attr("cx", featureBoxX + ((i + 1) / (numCircles + 1)) * featureBoxWidth)
+      .attr("cy", featureBoxY + featureBoxHeight / 2)
+      .attr("r", 0.3 * featureBoxHeight)
+      .attr(
+        "fill",
+        activatedFeatures.includes(i)
+          ? globalColors.blue
+          : globalColors.lightGrey
+      )
+      .attr(
+        "stroke",
+        activatedFeatures.includes(i)
+          ? globalColors.deepBlue
+          : globalColors.darkGrey
+      )
+      .attr("stroke-width", 2)
+      .attr("class", `feature-circle-${i}`);
   }
+
+  activatedFeatures.forEach((circleIndex, idx) => {
+    const circleX =
+      featureBoxX + ((circleIndex + 1) / (numCircles + 1)) * featureBoxWidth;
+    const circleY = featureBoxY + featureBoxHeight / 2;
+
+    // Calculate connection point on card (top center)
+    const cardX = cardPositions[idx].x + cardWidth / 2;
+    const cardY = cardPositions[idx].y;
+
+    // Draw connection line with intermediate point to avoid other elements
+    const path = line(
+      layer1,
+      { x: circleX, y: circleY },
+      { x: cardX, y: cardY },
+      {
+        stroke: globalColors.darkGrey,
+        strokeWidth: 2,
+        dasharray: "6,4",
+        opacity: 0.7,
+        class: `feature-connection-${circleIndex}`,
+      }
+    );
+  });
 
   for (let i = 0; i < 6; i++) {
-    const neuronBox = wholeScreen.select(`.neuron-block-${i}`).nodes()[0];
-    curvedLine(
-      wholeScreen,
-      getBottomRight(neuronBox),
-      getBottomLeft(featureBox),
-      {
-        stroke: globalColors.orange,
-        strokeWidth: 2,
-        curveSide: 'right',
-        curveDistance: 40,
-        arrowEnd: true,
-        arrowSize: 10,
-        opacity: 1 - 0.1 * i
-      }
-    );
+    const neuronBox = layer1.select(`.neuron-block-${i}`).nodes()[0];
+    curvedLine(layer1, getBottomRight(neuronBox), getBottomLeft(featureBox), {
+      stroke: globalColors.orange,
+      strokeWidth: 2,
+      curveSide: "right",
+      curveDistance: 40,
+      arrowEnd: true,
+      arrowSize: 10,
+      opacity: 1 - 0.1 * i,
+    });
 
-    curvedLine(
-      wholeScreen,
-      getTopLeft(featureBox),
-      getTopRight(neuronBox),
-      {
-        stroke: globalColors.deepBlue,
-        strokeWidth: 2,
-        curveSide: 'right',
-        curveDistance: 40,
-        arrowEnd: true,
-        arrowSize: 10,
-        opacity: 1 - 0.1 * i
-      }
-    );
+    curvedLine(layer1, getTopLeft(featureBox), getTopRight(neuronBox), {
+      stroke: globalColors.deepBlue,
+      strokeWidth: 2,
+      curveSide: "right",
+      curveDistance: 40,
+      arrowEnd: true,
+      arrowSize: 10,
+      opacity: 1 - 0.1 * i,
+    });
   }
 
-  wholeScreen.append('text')
-    .attr('x', x(0.14))
-    .attr('y', y(0.44) + featureBoxHeight + y(0.02))
-    .attr('text-anchor', 'start')
-    .attr('font-size', '18px')
-    .attr('dominant-baseline', 'middle')
-    .attr('fill', globalColors.darkGrey)
-    .text('Feature');
+  // layer1
+  //   .append("text")
+  //   .attr("x", x(0.64))
+  //   .attr("y", y(0.44) + featureBoxHeight + y(0.02))
+  //   .attr("text-anchor", "start")
+  //   .attr("font-size", "18px")
+  //   .attr("dominant-baseline", "middle")
+  //   .attr("fill", globalColors.darkGrey)
+  //   .text("Feature");
 
-  wholeScreen.append('text')
-    .attr('x', x(0.5))
-    .attr('y', y(0.2))
-    .attr('text-anchor', 'middle')
-    .attr('font-size', '20px')
-    .attr('font-weight', 'bold')
-    .attr('dominant-baseline', 'middle')
-    .attr('fill', globalColors.darkGrey)
-    .text('add decoder norms here.');
-  
-  wholeScreen.append('text')
-    .attr('x', x(0.05))
-    .attr('y', y(0.97))
-    .attr('text-anchor', 'start')
-    .attr('font-size', '20px')
-    .attr('font-weight', 'bold')
-    .attr('dominant-baseline', 'middle')
-    .attr('fill', globalColors.textTitle)
-    .text('Interpretation');
+  layer1
+    .append("text")
+    .attr("x", x(0.5))
+    .attr("y", y(0.2))
+    .attr("text-anchor", "middle")
+    .attr("font-size", "20px")
+    .attr("font-weight", "bold")
+    .attr("dominant-baseline", "middle")
+    .attr("fill", globalColors.darkGrey)
+    .text("add decoder norms here.");
+
+  layer1
+    .append("text")
+    .attr("x", x(0.05))
+    .attr("y", y(0.97))
+    .attr("text-anchor", "start")
+    .attr("font-size", "20px")
+    .attr("font-weight", "bold")
+    .attr("dominant-baseline", "middle")
+    .attr("fill", globalColors.textTitle)
+    .text("Interpretation");
 }
 
 function init() {
@@ -543,12 +551,12 @@ function init() {
 }
 
 // Run when the page loads
-if (typeof d3 !== 'undefined') {
+if (typeof d3 !== "undefined") {
   init();
 } else {
   // Load D3.js if not already available
-  const script = document.createElement('script');
-  script.src = 'https://d3js.org/d3.v7.min.js';
+  const script = document.createElement("script");
+  script.src = "https://d3js.org/d3.v7.min.js";
   script.onload = init;
   document.head.pushChild(script);
 }
