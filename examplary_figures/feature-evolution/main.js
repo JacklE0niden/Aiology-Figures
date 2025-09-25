@@ -3,8 +3,7 @@
 
 // Set up the SVG container (absolute canvas)
 const WIDTH = 1200;
-const HEIGHT = 800;
-
+const HEIGHT = 550;
 // Create SVG and a relative container spanning the drawable area
 const svg = d3
   .select("#visualization")
@@ -82,7 +81,7 @@ function drawFeatureCard(
     .attr("stroke-width", 1);
 
   // Top banner area with blue fill
-  const headerHeight = 0.22 * height;
+  const headerHeight = 28;
   const headerPath = [
     `M 0 ${RADIUS}`,
     `Q 0 0 ${RADIUS} 0`,
@@ -167,7 +166,7 @@ function init() {
 
   // Set up margins and plot area
   const plotWidth = x(0.6);
-  const plotHeight = y(0.9);
+  const plotHeight = y(0.86);
   const plotX = x(0.35);
   const plotY = y(0.03);
 
@@ -280,47 +279,47 @@ function init() {
     .attr("stroke-width", 2);
 
   // Feature cards
-  const cardWidth = x(0.28);
-  const wideCardWidth = x(0.48);
-  const cardHeight = y(0.16);
+  const cardWidth = 300;
+  const wideCardWidth = 400;
+  const cardHeight = 91.2;
   const initializationFeatureCard = drawFeatureCard(
     plotArea,
     x(0.1),
     y(0.04),
     cardWidth,
     cardHeight,
-    "imgs/initialization-sfns.svg",
+    "imgs/feature-1154-activations.svg",
     "Single-token Feature"
     // 'DATASET EXAMPLE'
   );
 
   const previousTokenFeatureCard = drawFeatureCard(
     plotArea,
-    x(0.23),
-    y(0.22),
+    x(0.24),
+    y(0.24),
     cardWidth,
     cardHeight,
-    "imgs/previous-sfns.svg",
+    "imgs/feature-1635-activations.svg",
     "Previous Token Feature"
   );
 
   const magazineFeatureCard = drawFeatureCard(
     plotArea,
-    x(0.3),
-    y(0.41),
+    x(0.32),
+    y(0.44),
     cardWidth,
     cardHeight,
-    "imgs/magazine-sfns.svg",
+    "imgs/feature-11370-activations.svg",
     "Concept of Magazine"
   );
 
   const contextFeatureCard = drawFeatureCard(
     wholeScreen,
-    x(0.15),
-    y(0.75),
+    x(0.355),
+    y(0.7),
     wideCardWidth,
     cardHeight,
-    "imgs/then-sfns.svg",
+    "imgs/feature-30780-activations.svg",
     "",
     "Awareness of Temporal Relationships"
   );
@@ -346,7 +345,7 @@ function init() {
   connectSnapshotToCard(0, initializationFeatureCard, getLeft);
   connectSnapshotToCard(10, previousTokenFeatureCard, getBottomLeft);
   connectSnapshotToCard(12, magazineFeatureCard, getLeft);
-  connectSnapshotToCard(20, contextFeatureCard, getRight);
+  connectSnapshotToCard(21, contextFeatureCard, getRight);
 
   // Annotation area
   const annotationArea = wholeScreen
@@ -397,7 +396,7 @@ function init() {
     connectedSnapshotIdx.forEach((idx) => {
       line(
         wholeScreen,
-        { x: x + width + 5, y: bbox.y },
+        { x: x + width + 5, y: bbox.y + 5 },
         {
           x: xScale(idx) + plotX,
           y: yScale(lossData.training[idx].loss) + plotY,
@@ -416,7 +415,7 @@ function init() {
 
   drawAnnotation(
     xPadding,
-    y(0.1),
+    y(0.02),
     width,
     y(0.15),
     (title = "Initialization Features"),
@@ -426,7 +425,7 @@ function init() {
   );
   drawAnnotation(
     xPadding,
-    y(0.26),
+    y(0.25),
     width,
     y(0.15),
     (title = "Learning Zipf's Law"),
@@ -436,7 +435,7 @@ function init() {
   );
   drawAnnotation(
     xPadding,
-    y(0.44),
+    y(0.48),
     width,
     y(0.15),
     (title = "Feature Emergence"),
@@ -445,13 +444,13 @@ function init() {
   );
   drawAnnotation(
     xPadding,
-    y(0.6),
+    y(0.71),
     width,
     y(0.15),
     (title = "Complex Features"),
     (description =
       "Complex features (e.g., sentence structures) form in later training stages."),
-    (connectedSnapshotIdx = [20])
+    (connectedSnapshotIdx = [21])
   );
   // drawAnnotation(x(0.02), y(0.6), x(0.2), y(0.15), 'Context', 'The context of the example.');
 
